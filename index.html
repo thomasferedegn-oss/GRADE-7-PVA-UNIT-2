@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 7 PVA — Unit Two Interactive Assessment | YT Tutorial Center</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 50%, #eef2ff 100%);
+      min-height: 100vh;
+    }
+
+    .amharic-text {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+      line-height: 1.75;
+    }
+
+    /* Smooth transitions for answer locking */
+    .option-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .option-btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px -3px rgba(79, 70, 229, 0.15);
+    }
+
+    .locked-correct {
+      background-color: #ecfdf5 !important;
+      border-color: #10b981 !important;
+      color: #065f46 !important;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .locked-wrong {
+      background-color: #fef2f2 !important;
+      border-color: #ef4444 !important;
+      color: #991b1b !important;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
+    }
+
+    .locked-dim {
+      opacity: 0.55;
+      background-color: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+
+    @keyframes pulseSpeak {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .speaking-pulse {
+      animation: pulseSpeak 1.1s infinite ease-in-out;
+    }
+
+    /* Custom scrollbar for question navigator */
+    .nav-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .nav-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Inline SVG Crest Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-amber-500 p-0.5 shadow-md flex-shrink-0">
+          <div class="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="28" stroke="#FBBF24" stroke-width="3" stroke-dasharray="6 3"/>
+              <rect x="16" y="21" width="32" height="22" rx="6" fill="#EF4444"/>
+              <polygon points="29,26 29,38 39,32" fill="#FFFFFF"/>
+              <path d="M18 18L32 11L46 18L32 24L18 18Z" fill="#38BDF8"/>
+              <circle cx="49" cy="17" r="2.5" fill="#FACC15"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">YT TUTORIAL CENTER FOR KIDS</span>
+            <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800">Grade 7 PVA</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">Unit Two: Creative Expressions • Contact: <span class="text-indigo-600 font-semibold">0938017837</span></p>
+        </div>
+      </div>
+
+      <!-- Narrator Controls & Teacher Dashboard Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- British Female Narrator Toggle & Status -->
+        <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
+          <button id="narratorToggleBtn" type="button" onclick="toggleNarratorMute()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm hover:bg-indigo-50 transition" title="Toggle British Female Narrator">
+            <i id="narratorIcon" class="fa-solid fa-volume-high text-indigo-600"></i>
+            <span id="narratorStatusText" class="hidden sm:inline">UK Narrator: ON</span>
+          </button>
+          <button id="stopSpeechBtn" type="button" onclick="stopSpeech()" class="px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-rose-600 rounded-lg transition" title="Stop Current Narration">
+            <i class="fa-solid fa-stop"></i>
+          </button>
+        </div>
+
+        <!-- Teacher Dashboard Button -->
+        <button type="button" onclick="openTeacherDashboard()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition">
+          <i class="fa-solid fa-chalkboard-user text-amber-400"></i>
+          <span>Teacher Dashboard</span>
+          <span id="dashboardBadge" class="ml-0.5 px-1.5 py-0.2 bg-amber-400 text-slate-900 rounded-full text-[11px] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- SCREEN 1: STUDENT IDENTIFICATION & WELCOME CARD -->
+    <section id="welcomeScreen" class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-700 via-blue-700 to-indigo-800 px-6 py-8 sm:px-10 sm:py-10 text-white relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold uppercase tracking-wider mb-3">
+            <i class="fa-solid fa-palette text-amber-300"></i> Performing & Visual Arts • Complete 70-Item Assessment
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Unit Two: Creative Expressions
+          </h1>
+          <p class="mt-3 text-indigo-100 text-sm sm:text-base leading-relaxed">
+            Master Solfeggio (3/4 & 4/4), Ethiopian Folk Dances (Tigray & Amhara), Theatre & Film Production, Creative Photography, and Painting & Printmaking with instant irreversible feedback, bilingual English & Amharic explanations, and a dedicated British female voice narrator.
+          </p>
+        </div>
+        <!-- Decorative SVG Circles -->
+        <div class="hidden lg:block absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-white/10"></div>
+        <div class="hidden lg:block absolute right-24 -top-12 w-36 h-36 rounded-full bg-amber-400/20"></div>
+      </div>
+
+      <div class="p-6 sm:p-10">
+        <!-- Assessment Structure Overview -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">5</div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Part I: True or False</h3>
+              <p class="text-xs text-slate-600">Items 1 – 5 • Instant Lock</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">5</div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Part II: Matching</h3>
+              <p class="text-xs text-slate-600">Items 6 – 10 • Clickable Terms</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">60</div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Part III: Multiple Choice</h3>
+              <p class="text-xs text-slate-600">Items 11 – 70 • Bilingual Notes</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Identification Form -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
+          <h2 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
+            <i class="fa-solid fa-id-card text-indigo-600"></i> Student Identification
+          </h2>
+          <p class="text-xs text-slate-500 mb-5">Please enter your Full Name and Student ID Number to unlock the assessment and record your score for your teacher.</p>
+
+          <div id="idErrorAlert" class="hidden mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium flex items-center gap-2">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="idErrorMsg">Please enter both your Full Name and ID Number before starting.</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div>
+              <label for="studentNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Student Full Name <span class="text-rose-500">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                  <i class="fa-solid fa-user"></i>
+                </span>
+                <input id="studentNameInput" type="text" placeholder="e.g., Abebe Bikila Tadesse" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="studentIdInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Student ID Number <span class="text-rose-500">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                  <i class="fa-solid fa-hashtag"></i>
+                </span>
+                <input id="studentIdInput" type="text" placeholder="e.g., PVA-07-1042" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-200">
+            <div class="text-xs text-slate-600 flex items-center gap-2">
+              <i class="fa-solid fa-lock text-amber-600"></i>
+              <span><strong>Rule:</strong> Once selected, answers are immediately graded and irreversible.</span>
+            </div>
+            <button id="startQuizBtn" type="button" onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5">
+              <span>Start Assessment</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE QUIZ INTERFACE -->
+    <section id="quizScreen" class="hidden space-y-5">
+      <!-- Top Progress & Live Score Bar -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span id="sectionBadge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800">
+              Part I: True or False
+            </span>
+            <span class="text-sm font-bold text-slate-700">
+              Question <span id="currentQNum" class="text-indigo-600">1</span> of <span id="totalQNum">70</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700">
+              <i class="fa-solid fa-user-graduate text-indigo-600 mr-1"></i> <span id="displayStudentName">Student</span>
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Score: <span id="liveScoreDisplay" class="font-extrabold">0</span> / 70
+            </span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 1.4%"></div>
+        </div>
+
+        <!-- Quick Question Jump Grid Toggle -->
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
+          <button type="button" onclick="toggleNavigator()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-grip"></i>
+            <span id="navToggleLabel">Show All 70 Questions Navigator</span>
+          </button>
+          <span class="text-xs text-slate-500">Answered: <strong id="answeredCountDisplay">0</strong> / 70</span>
+        </div>
+
+        <!-- Collapsible 70-Question Jump Palette -->
+        <div id="questionNavigator" class="hidden mt-3 pt-3 border-t border-slate-100 grid grid-cols-10 sm:grid-cols-14 md:grid-cols-15 gap-1.5 max-h-44 overflow-y-auto nav-scroll p-1">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200/90 p-6 sm:p-8">
+        <!-- Question Header + Narrate Question Button -->
+        <div class="flex items-start justify-between gap-4 mb-6">
+          <div>
+            <span id="questionCategoryTag" class="inline-block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
+              Unit 2 • Section 2.1
+            </span>
+            <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+              Loading question...
+            </h2>
+          </div>
+
+          <button id="readQuestionBtn" type="button" onclick="narrateCurrentQuestion()" class="flex-shrink-0 w-11 h-11 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 flex items-center justify-center transition shadow-sm" title="Listen to British Female Narrator read this question">
+            <i class="fa-solid fa-volume-high text-base"></i>
+          </button>
+        </div>
+
+        <!-- Options Container (Renders True/False, Matching Clickable Buttons, or 4 MCQ Buttons) -->
+        <div id="optionsContainer" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Instant Irreversible Feedback & Bilingual Explanation Box -->
+        <div id="feedbackPanel" class="hidden mt-6 rounded-2xl border-2 overflow-hidden transition-all duration-300">
+          <div id="feedbackHeader" class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 font-bold text-sm sm:text-base">
+            <div class="flex items-center gap-2.5">
+              <i id="feedbackStatusIcon" class="fa-solid fa-circle-check text-xl"></i>
+              <span id="feedbackStatusTitle">Correct Answer!</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/80 text-slate-700 font-semibold">
+                <i class="fa-solid fa-lock mr-1"></i> Answer Locked
+              </span>
+              <button type="button" onclick="narrateExplanation()" class="px-3 py-1 rounded-lg bg-white/90 hover:bg-white text-indigo-700 text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-ear-listen"></i>
+                <span>Listen Explanation</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-5 bg-white space-y-4">
+            <!-- English Explanation -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1.5">
+                <i class="fa-solid fa-language"></i> English Explanation
+              </div>
+              <p id="explanationEn" class="text-sm text-slate-700 leading-relaxed"></p>
+            </div>
+
+            <!-- Amharic Explanation -->
+            <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 mb-1.5">
+                <i class="fa-solid fa-book-open"></i> የአማርኛ ማብራሪያ (Amharic Explanation)
+              </div>
+              <p id="explanationAm" class="text-sm sm:text-base text-slate-800 amharic-text"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons: Back, Jump Next / Skip, and Submit -->
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button id="prevBtn" type="button" onclick="prevQuestion()" class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-3 ml-auto">
+            <button id="skipNextBtn" type="button" onclick="nextOrSkipQuestion()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center gap-2 shadow-md shadow-indigo-600/20 transition">
+              <span id="skipNextLabel">Skip / Jump Next</span>
+              <i class="fa-solid fa-forward"></i>
+            </button>
+
+            <button id="submitQuizBtn" type="button" onclick="attemptSubmitQuiz()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 shadow-md shadow-emerald-600/25 transition">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Submit Assessment</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: FINAL AUTO-GRADED RESULTS & EMAIL SUBMISSION -->
+    <section id="resultsScreen" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-indigo-800 px-6 py-8 sm:px-10 text-white text-center">
+          <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-sm mx-auto flex items-center justify-center text-3xl mb-3 shadow-inner">
+            <i class="fa-solid fa-award text-amber-300"></i>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Assessment Completed & Auto-Graded!</h2>
+          <p class="text-emerald-100 text-sm mt-1">YT Tutorial Center for Kids • Grade 7 Performing and Visual Arts (Unit 2)</p>
+        </div>
+
+        <div class="p-6 sm:p-10">
+          <!-- Student Info & Score Summary Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xs font-bold uppercase text-slate-400">Examinee Name</p>
+              <p id="resStudentName" class="text-base font-extrabold text-slate-900 mt-1 truncate">—</p>
+              <p id="resStudentId" class="text-xs font-semibold text-indigo-600 mt-0.5">ID: —</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+              <p class="text-xs font-bold uppercase text-indigo-500">Total Score</p>
+              <p class="text-2xl font-extrabold text-indigo-900 mt-1"><span id="resTotalScore">0</span> / 70</p>
+              <p id="resPercentage" class="text-xs font-bold text-indigo-600 mt-0.5">0%</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <p class="text-xs font-bold uppercase text-emerald-600">Performance Grade</p>
+              <p id="resLetterGrade" class="text-2xl font-extrabold text-emerald-900 mt-1">—</p>
+              <p id="resRemark" class="text-xs font-semibold text-emerald-700 mt-0.5">—</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <p class="text-xs font-bold uppercase text-amber-700">Section Breakdown</p>
+              <p class="text-xs font-bold text-slate-800 mt-1.5">T/F: <span id="resTFScore">0</span>/5 • Match: <span id="resMatchScore">0</span>/5</p>
+              <p class="text-xs font-bold text-slate-800 mt-1">MCQ: <span id="resMCQScore">0</span>/60</p>
+            </div>
+          </div>
+
+          <!-- Send Score via Email Action Box -->
+          <div class="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-2xl p-6 border border-indigo-200 mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-envelope-circle-check text-indigo-600"></i>
+                Send Official Score Report to Teacher
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Transmit your complete score breakdown directly to <strong class="text-indigo-700">mesayferedegn2@gmail.com</strong>.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+              <button type="button" onclick="sendScoreViaEmail()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Email Score to mesayferedegn2@gmail.com</span>
+              </button>
+              <button type="button" onclick="copyReportToClipboard()" class="w-full sm:w-auto px-4 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-sm flex items-center justify-center gap-2 transition">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy Report</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Toast Notification for Clipboard / Email -->
+          <div id="actionToast" class="hidden mb-6 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold flex items-center gap-2">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="actionToastMsg">Action completed!</span>
+          </div>
+
+          <!-- Detailed Question-by-Question Review Accordion -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-extrabold text-slate-900">Complete Answer Review & Bilingual Explanations</h3>
+              <div class="flex gap-2">
+                <button type="button" onclick="openTeacherDashboard()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
+                  View Teacher Dashboard
+                </button>
+                <button type="button" onclick="retakeNewStudent()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold hover:bg-amber-400 transition">
+                  New Examinee
+                </button>
+              </div>
+            </div>
+            <div id="reviewListContainer" class="space-y-3 max-h-[520px] overflow-y-auto pr-1 nav-scroll">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: UNANSWERED QUESTIONS CONFIRMATION (Custom UI, never window.confirm) -->
+  <div id="submitConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="text-xl font-extrabold text-slate-900">Submit Assessment Now?</h3>
+      <p id="submitConfirmText" class="text-sm text-slate-600 mt-2 leading-relaxed">
+        You still have unanswered questions. Unanswered questions will be graded as 0 points. Do you want to submit anyway?
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button type="button" onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50">
+          Return to Quiz
+        </button>
+        <button type="button" onclick="finalizeQuizSubmission()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md">
+          Yes, Submit & Grade
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TEACHER RESULTS SUMMARY DASHBOARD -->
+  <div id="teacherDashboardModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-bold text-lg">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold">Teacher Results & Summary Dashboard</h3>
+            <p class="text-xs text-slate-400">YT Tutorial Center for Kids • Grade 7 PVA Unit 2 • Recipient: mesayferedegn2@gmail.com</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeTeacherDashboard()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- Class Aggregate Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
+            <p class="text-xs font-bold text-indigo-600 uppercase">Total Examinees</p>
+            <p id="dashTotalStudents" class="text-2xl font-extrabold text-indigo-950 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+            <p class="text-xs font-bold text-emerald-600 uppercase">Class Average</p>
+            <p id="dashAvgScore" class="text-2xl font-extrabold text-emerald-950 mt-1">0%</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100">
+            <p class="text-xs font-bold text-amber-700 uppercase">Highest Score</p>
+            <p id="dashHighScore" class="text-2xl font-extrabold text-amber-950 mt-1">0 / 70</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-100">
+            <p class="text-xs font-bold text-rose-600 uppercase">Lowest Score</p>
+            <p id="dashLowScore" class="text-2xl font-extrabold text-rose-950 mt-1">0 / 70</p>
+          </div>
+        </div>
+
+        <!-- Student Results Table -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider border-b border-slate-200">
+                  <th class="py-3 px-4">#</th>
+                  <th class="py-3 px-4">Student Full Name</th>
+                  <th class="py-3 px-4">ID Number</th>
+                  <th class="py-3 px-4">T/F (5)</th>
+                  <th class="py-3 px-4">Match (5)</th>
+                  <th class="py-3 px-4">MCQ (60)</th>
+                  <th class="py-3 px-4">Total (70)</th>
+                  <th class="py-3 px-4">%</th>
+                  <th class="py-3 px-4">Date & Time</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardTableBody" class="divide-y divide-slate-200 text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button type="button" onclick="clearDashboardRecords()" class="px-4 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 border border-rose-200 transition">
+            <i class="fa-solid fa-trash-can mr-1"></i> Clear Stored Records
+          </button>
+          <button type="button" onclick="emailAllDashboardResults()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+            <i class="fa-solid fa-envelope mr-1.5"></i> Email Summary to mesayferedegn2@gmail.com
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-500">
+    <p class="font-semibold text-slate-600">YT Tutorial Center for Kids • Contact: 0938017837</p>
+    <p class="mt-1">Grade 7 Performing and Visual Arts — Unit Two: Creative Expressions Interactive Assessment System</p>
+  </footer>
+
+  <!-- COMPLETE 70-ITEM QUESTION BANK & APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. COMPREHENSIVE 70-ITEM QUESTION DATABASE (5 T/F + 5 MATCHING + 60 MCQ)
+    // =========================================================================
+    const MATCHING_TERMS_POOL = [
+      { key: "A", label: "A. Blocking" },
+      { key: "B", label: "B. Screen-printing" },
+      { key: "C", label: "C. Guido d'Arezzo" },
+      { key: "D", label: "D. Eskesta" },
+      { key: "E", label: "E. Macro photography" }
+    ];
+
+    const QUIZ_DATA = [
+      // ---------------- PART I: TRUE OR FALSE (Items 1 - 5) ----------------
+      {
+        id: 1,
+        section: "Part I: True or False",
+        tag: "Section 2.1.2 • Song's Meter & Time Signatures",
+        type: "tf",
+        question: "1. In a 4/4 time signature, the quarter note receives one beat and there are four beats in each bar.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "True",
+        explanationEn: "Correct! In a 4/4 time signature (also called common time), the top number 4 indicates four beats per measure (bar), and the bottom number 4 indicates that each quarter note receives one beat.",
+        explanationAm: "ትክክል ነው! በ 4/4 የጊዜ ምልክት (Time signature) ውስጥ የላይኛው ቁጥር 4 በእያንዳንዱ የሙዚቃ ክፍል (bar) ውስጥ አራት ምቶች መኖራቸውን፣ የታችኛው ቁጥር 4 ደግሞ ሩብ ኖታ (quarter note) አንድ ምት እንደሚያገኝ ያሳያል።"
+      },
+      {
+        id: 2,
+        section: "Part I: True or False",
+        tag: "Section 2.2.1 • Folk Dance Style Practice",
+        type: "tf",
+        question: "2. In the Tigray and Amhara folk dance practice, dancers begin with their legs tightly crossed and their bodies stiff.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "False",
+        explanationEn: "This statement is False. According to Section 2.2.1 of the textbook, dancers in both Tigray and Amhara folk dance practices begin by slightly opening their legs and standing relaxed.",
+        explanationAm: "ይህ ዓረፍተ ነገር ሐሰት ነው። በመማሪያ መጽሐፉ ክፍል 2.2.1 መሠረት የትግራይም ሆነ የአማራ ባሕላዊ ውዝዋዜ ሲጀመር ተወዛዋዦች እግራቸውን በመጠኑ ከፍተው ሰውነታቸውን ዘና በማድረግ ይቆማሉ እንጂ እግራቸውን አጣምረው አይቆሙም።"
+      },
+      {
+        id: 3,
+        section: "Part I: True or False",
+        tag: "Section 2.3.1 • From Script to Stage Presentation",
+        type: "tf",
+        question: "3. A dress rehearsal takes place at the very beginning of theatre production before actors have read the script.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "False",
+        explanationEn: "This statement is False. The very first rehearsal is the 'read through' (table read), whereas a dress rehearsal occurs in the final weeks using finalized costumes, props, and sets to imitate live performance conditions.",
+        explanationAm: "ይህ ዓረፍተ ነገር ሐሰት ነው። የመጀመሪያው ልምምድ ተዋናዮች ጽሑፉን የሚያነቡበት 'Read through' ሲሆን፣ 'Dress rehearsal' ግን በመጨረሻዎቹ ሳምንታት ሙሉ አልባሳትን፣ ቁሳቁሶችንና መድረክን በመጠቀም ልክ እንደ ቀጥታ ትርኢት የሚደረግ የመጨረሻ ልምምድ ነው።"
+      },
+      {
+        id: 4,
+        section: "Part I: True or False",
+        tag: "Section 2.3.2.1 • Creative Photography Techniques",
+        type: "tf",
+        question: "4. Bokeh is a creative photography effect that appears as small glowing orbs created by unfocused points of light.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "True",
+        explanationEn: "Correct! Bokeh occurs when a camera lens records out-of-focus points of light in the background, turning them into soft, aesthetically pleasing glowing circles or orbs.",
+        explanationAm: "ትክክል ነው! 'ቦኬህ' (Bokeh) የሚባለው የፈጠራ ፎቶግራፍ ቴክኒክ የካሜራው ሌንስ ከትኩረት ውጭ የሆኑ የብርሃን ነጥቦችን ሲቀርጽ የሚፈጠሩ ትናንሽ የሚያበሩ ክብ ብርሃናት ናቸው።"
+      },
+      {
+        id: 5,
+        section: "Part I: True or False",
+        tag: "Section 2.4.3 • Printmaking",
+        type: "tf",
+        question: "5. In traditional printmaking, each original artwork printed from the matrix is properly called an impression rather than a copy.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "True",
+        explanationEn: "Correct! Unlike a reproduction or photocopy, each original print pulled by hand from a carved block, screen, or plate in traditional printmaking is considered an original work of art called an 'impression'.",
+        explanationAm: "ትክክል ነው! በባሕላዊ የህትመት ጥበብ (Printmaking) ውስጥ ከዋናው ቅርጽ ላይ በእጅ ተባዝቶ የሚወጣ እያንዳንዱ ኦሪጅናል የጥበብ ሥራ 'ቅጂ' (copy) ሳይሆን 'ኢምፕሬሽን' (impression) ተብሎ ይጠራል።"
+      },
+
+      // ---------------- PART II: MATCHING ITEMS (Items 6 - 10) ----------------
+      {
+        id: 6,
+        section: "Part II: Matching Items",
+        tag: "Matching Item 1 • Origin of Solfeggio",
+        type: "matching",
+        question: "Match the description with the correct term on the right: \"An Italian monk who developed the six-note ascending solfeggio syllable system from a Latin hymn.\"",
+        options: MATCHING_TERMS_POOL.map(t => ({ key: t.key, text: t.label })),
+        correct: "C",
+        explanationEn: "Guido d'Arezzo was the 11th-century Italian monk who noticed that each phrase of the Latin hymn 'Ut Queant Laxis' began on a successively higher pitch, inspiring the solfeggio syllables.",
+        explanationAm: "ጊዶ ዳሬዞ (Guido d'Arezzo) 'Ut Queant Laxis' ከተሰኘው የላቲን መዝሙር የእያንዳንዱን ስንኝ መጀመሪያ ፊደላት በመውሰድ ባለ ስድስት ድምፅ የሶልፌጂዮ ሥርዓትን የፈጠረ ጣሊያናዊ መነኩሴ ነው።"
+      },
+      {
+        id: 7,
+        section: "Part II: Matching Items",
+        tag: "Matching Item 2 • Ethiopian Folk Dance",
+        type: "matching",
+        question: "Match the description with the correct term on the right: \"The traditional folk dance of the Amhara people featuring rhythmic coordination of legs, shoulders, and neck.\"",
+        options: MATCHING_TERMS_POOL.map(t => ({ key: t.key, text: t.label })),
+        correct: "D",
+        explanationEn: "Eskesta is the celebrated traditional folk dance of the Amhara people characterized by rhythmic, energetic coordination of the shoulders, neck, chest, and feet.",
+        explanationAm: "እስክስታ (Eskesta) የአማራ ሕዝብ ባሕላዊ ውዝዋዜ ሲሆን የእግር፣ የትከሻ፣ የደረት እና የአንገት ምታዊ ቅንጅት የሚታይበት ልዩ የውዝዋዜ ስልት ነው።"
+      },
+      {
+        id: 8,
+        section: "Part II: Matching Items",
+        tag: "Matching Item 3 • Theatre Rehearsals",
+        type: "matching",
+        question: "Match the description with the correct term on the right: \"The rehearsal process of determining how actors will move across the stage during a scene.\"",
+        options: MATCHING_TERMS_POOL.map(t => ({ key: t.key, text: t.label })),
+        correct: "A",
+        explanationEn: "Blocking is the theatrical rehearsal process in which the director plans and coordinates where and how actors move, stand, and position themselves on stage during each scene.",
+        explanationAm: "ብሎኪንግ (Blocking) በቲያትር ልምምድ ወቅት ተዋናዮች በመድረክ ላይ እንዴት እና ወዴት እንደሚንቀሳቀሱ፣ እንደሚቆሙና ቦታ እንደሚይዙ አዘጋጁ የሚወስንበት ሂደት ነው።"
+      },
+      {
+        id: 9,
+        section: "Part II: Matching Items",
+        tag: "Matching Item 4 • Creative Photography",
+        type: "matching",
+        question: "Match the description with the correct term on the right: \"A creative photography technique that captures small subjects at very close range to reveal fine details.\"",
+        options: MATCHING_TERMS_POOL.map(t => ({ key: t.key, text: t.label })),
+        correct: "E",
+        explanationEn: "Macro photography (Get Macro) uses specialized lenses to capture extreme close-up images of tiny objects—such as dewdrops, insects, or leaf veins—bringing small worlds to life.",
+        explanationAm: "ማክሮ ፎቶግራፊ (Macro photography) ልዩ ሌንሶችን በመጠቀም በጣም ትናንሽ ነገሮችን (ለምሳሌ የውሃ ጠብታዎችን ወይም ነፍሳትን) በቅርበት አጉልቶ የሚያሳይ የፈጠራ ፎቶግራፍ ዘዴ ነው።"
+      },
+      {
+        id: 10,
+        section: "Part II: Matching Items",
+        tag: "Matching Item 5 • Printmaking Methods",
+        type: "matching",
+        question: "Match the description with the correct term on the right: \"A stenciling printmaking method in which ink or paint is forced through a mesh screen onto a surface.\"",
+        options: MATCHING_TERMS_POOL.map(t => ({ key: t.key, text: t.label })),
+        correct: "B",
+        explanationEn: "Screen-printing is a stenciling printmaking method where an image is blocked out on a fine mesh screen and ink or paint is pressed through the open areas onto paper or fabric.",
+        explanationAm: "ስክሪን-ፕሪንቲንግ (Screen-printing) ንድፍ ከተዘጋጀ በኋላ ቀለም በተጣራ ወንፊት (mesh screen) ውስጥ እንዲያልፍ በማድረግ በወረቀት ወይም በጨርቅ ላይ የሚታተም የስቴንስል ህትመት ዓይነት ነው።"
+      },
+
+      // ---------------- PART III: MULTIPLE-CHOICE ITEMS (60 Items: #11 - #70) ----------------
+      {
+        id: 11,
+        section: "Part III: Multiple Choice",
+        tag: "Unit 2 Overview",
+        type: "mcq",
+        question: "1. What is the main theme of Unit Two in Grade 7 Performing and Visual Arts?",
+        options: [
+          { key: "A", text: "A. Aesthetic Values" },
+          { key: "B", text: "B. Creative Expressions" },
+          { key: "C", text: "C. History and Culture" },
+          { key: "D", text: "D. Artistic Perceptions" }
+        ],
+        correct: "B",
+        explanationEn: "Unit Two of Grade 7 Performing and Visual Arts is titled 'Creative Expressions', focusing on performing solfeggio, folk dances, theatre/film ideas, photography, painting, and printmaking.",
+        explanationAm: "የ7ኛ ክፍል የክወናና የዕይታ ጥበባት ምዕራፍ ሁለት ዋና ርዕስ 'ፈጠራዊ አገላለጾች' (Creative Expressions) ሲሆን በሙዚቃ፣ በውዝዋዜ፣ በቲያትር፣ በፎቶግራፍ እና በሥዕል ፈጠራን መግለጽ ላይ ያተኩራል።"
+      },
+      {
+        id: 12,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1 • Solfeggio Time Signatures",
+        type: "mcq",
+        question: "2. Which two time signatures are specifically emphasized for performing solfeggio in Unit Two?",
+        options: [
+          { key: "A", text: "A. 5/4 and 7/8" },
+          { key: "B", text: "B. 2/2 and 3/8" },
+          { key: "C", text: "C. 2/4 and 6/8" },
+          { key: "D", text: "D. 3/4 and 4/4" }
+        ],
+        correct: "D",
+        explanationEn: "Section 2.1 specifically focuses on performing solfeggio exercises in 3/4 (three beats per bar) and 4/4 (four beats per bar) time signatures.",
+        explanationAm: "ክፍል 2.1 በተለይ በ 3/4 (በአንድ ባር ውስጥ ሦስት ምቶች) እና በ 4/4 (በአንድ ባር ውስጥ አራት ምቶች) የጊዜ ምልክቶች ሶልፌጂዮን መለማመድ ላይ ያተኩራል።"
+      },
+      {
+        id: 13,
+        section: "Part III: Multiple Choice",
+        tag: "Unit 2 Outcomes • Ethiopian Modes",
+        type: "mcq",
+        question: "3. Which two Ethiopian music modes (kegnet) are practiced using notation, rhythm, pitch, beats, and rests in Unit Two?",
+        options: [
+          { key: "A", text: "A. Geeze and Ezeil" },
+          { key: "B", text: "B. Araray and Tizita" },
+          { key: "C", text: "C. Ambassel and Anchihoye" },
+          { key: "D", text: "D. Tizita and Bati" }
+        ],
+        correct: "D",
+        explanationEn: "In Unit Two, students apply musical notation, rhythm, pitch, beats, and rests specifically using the Ethiopian pentatonic modes Tizita and Bati.",
+        explanationAm: "በምዕራፍ ሁለት ተማሪዎች የሙዚቃ ኖታን፣ ምትን፣ ድምፅን እና ዕረፍትን በመጠቀም የኢትዮጵያ የሙዚቃ ቅኝቶች የሆኑትን 'ትዝታ' እና 'ባቲ' ይለማመዳሉ።"
+      },
+      {
+        id: 14,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.1 • Origin of Solfeggio",
+        type: "mcq",
+        question: "4. Approximately how long ago did solfeggio originate?",
+        options: [
+          { key: "A", text: "A. About one hundred years ago" },
+          { key: "B", text: "B. Less than fifty years ago" },
+          { key: "C", text: "C. Nearly a thousand years ago" },
+          { key: "D", text: "D. Roughly three thousand years ago" }
+        ],
+        correct: "C",
+        explanationEn: "Solfeggio originated nearly a thousand years ago in medieval Italy through the pedagogical work of Guido d'Arezzo.",
+        explanationAm: "ሶልፌጂዮ (Solfeggio) ከዛሬ አንድ ሺህ ዓመታት ገደማ በፊት በጣሊያናዊው መነኩሴ ጊዶ ዳሬዞ አማካኝነት ተጀመረ።"
+      },
+      {
+        id: 15,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.1 • Origin of Solfeggio",
+        type: "mcq",
+        question: "5. Who was the Italian monk credited with developing the solfeggio system?",
+        options: [
+          { key: "A", text: "A. Sir Isaac Newton" },
+          { key: "B", text: "B. Franz Zelwecker" },
+          { key: "C", text: "C. St. Yared" },
+          { key: "D", text: "D. Guido d'Arezzo" }
+        ],
+        correct: "D",
+        explanationEn: "Guido d'Arezzo was the Italian music theorist and monk who invented the solfeggio syllable system to help singers sight-read melodies.",
+        explanationAm: "ጊዶ ዳሬዞ (Guido d'Arezzo) ዘማሪዎች የሙዚቃ ድምፆችን በቀላሉ እንዲያነቡና እንዲዘምሩ የሶልፌጂዮ ሥርዓትን የፈጠረ ጣሊያናዊ መነኩሴ ነው።"
+      },
+      {
+        id: 16,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.1 • Origin of Solfeggio",
+        type: "mcq",
+        question: "6. From which Latin hymn did Guido d'Arezzo derive the ascending solfeggio syllables?",
+        options: [
+          { key: "A", text: "A. Sanctus Dominus" },
+          { key: "B", text: "B. Gloria in Excelsis" },
+          { key: "C", text: "C. Ave Maria" },
+          { key: "D", text: "D. Ut Queant Laxis" }
+        ],
+        correct: "D",
+        explanationEn: "Guido d'Arezzo noticed that each successive line of the Latin hymn 'Ut Queant Laxis' started one scale step higher, giving rise to the syllables ut, re, mi, fa, sol, la.",
+        explanationAm: "ጊዶ ዳሬዞ 'Ut Queant Laxis' በተሰኘው የላቲን መዝሙር ውስጥ እያንዳንዱ መስመር በአንድ ደረጃ ከፍ እያለ እንደሚጀምር በማስተዋል የሶልፌጂዮ ፊደላትን አውጥቷል።"
+      },
+      {
+        id: 17,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.1 • Origin of Solfeggio",
+        type: "mcq",
+        question: "7. How many notes were in the original ascending scale developed by Guido d'Arezzo?",
+        options: [
+          { key: "A", text: "A. Eight notes" },
+          { key: "B", text: "B. Five notes" },
+          { key: "C", text: "C. Six notes" },
+          { key: "D", text: "D. Seven notes" }
+        ],
+        correct: "C",
+        explanationEn: "Guido d'Arezzo originally developed a six-note ascending scale (hexachord): ut, re, mi, fa, sol, la.",
+        explanationAm: "ጊዶ ዳሬዞ መጀመሪያ የፈጠረው የድምፅ መሰላል ባለ ስድስት ኖታ (ut, re, mi, fa, sol, la) ወደ ላይ የሚወጣ ቅኝት ነበር።"
+      },
+      {
+        id: 18,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.1 • Origin of Solfeggio",
+        type: "mcq",
+        question: "8. Which original first syllable in Guido d'Arezzo's system was eventually changed to 'do'?",
+        options: [
+          { key: "A", text: "A. Ut" },
+          { key: "B", text: "B. Si" },
+          { key: "C", text: "C. Sol" },
+          { key: "D", text: "D. Re" }
+        ],
+        correct: "A",
+        explanationEn: "The original first syllable 'ut' (from 'Ut queant laxis') was later replaced by the open vowel syllable 'do' because it is easier to sing.",
+        explanationAm: "በመጀመሪያው ሥርዓት የነበረው 'Ut' የተሰኘው የመጀመሪያ ቃል ለአዘማመር እንዲመች እና ክፍት ድምፅ ስላለው በኋላ ላይ ወደ 'Do' ተቀይሯል።"
+      },
+      {
+        id: 19,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.1 • Pitch Naming",
+        type: "mcq",
+        question: "9. What is solfeggio primarily defined as in Unit Two?",
+        options: [
+          { key: "A", text: "A. A method of naming pitches and performing vocal singing exercises" },
+          { key: "B", text: "B. A theatrical rehearsal step focused on stage lighting and costumes" },
+          { key: "C", text: "C. A printmaking technique using ink pressed through a mesh screen" },
+          { key: "D", text: "D. A traditional Ethiopian circle dance performed in northern regions" }
+        ],
+        correct: "A",
+        explanationEn: "Solfeggio is defined as a musical method of naming pitches using syllables (do-re-mi-fa-sol-la-ti-do) and performing vocal singing exercises.",
+        explanationAm: "ሶልፌጂዮ የሙዚቃ ድምፆችን በስም የመጥራት (do-re-mi-fa-sol-la-ti-do) እና የድምፅ መለማመጃ ዝማሬዎችን የመሥራት ዘዴ ነው።"
+      },
+      {
+        id: 20,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.1 • Solfeggio Systems",
+        type: "mcq",
+        question: "10. What are the two main types of solfeggio systems mentioned in the textbook?",
+        options: [
+          { key: "A", text: "A. Major 'do' and minor 'do'" },
+          { key: "B", text: "B. Simple 'do' and compound 'do'" },
+          { key: "C", text: "C. Movable 'do' and fixed 'do'" },
+          { key: "D", text: "D. Ascending 'do' and descending 'do'" }
+        ],
+        correct: "C",
+        explanationEn: "The two standard solfeggio systems are Movable 'do' (where 'do' is assigned to the tonic of any major scale) and Fixed 'do' (where 'do' is always fixed to the pitch C).",
+        explanationAm: "በመማሪያ መጽሐፉ የተጠቀሱት ሁለቱ የሶልፌጂዮ ሥርዓቶች ተንቀሳቃሽ 'ዶ' (Movable do) እና ቋሚ 'ዶ' (Fixed do) ናቸው።"
+      },
+      {
+        id: 21,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.1 • C Major Scale Mapping",
+        type: "mcq",
+        question: "11. In the C major diatonic scale, which musical letter corresponds to the solfeggio syllable 'Sol'?",
+        options: [
+          { key: "A", text: "A. C" },
+          { key: "B", text: "B. A" },
+          { key: "C", text: "C. E" },
+          { key: "D", text: "D. G" }
+        ],
+        correct: "D",
+        explanationEn: "In the C major scale, C=Do, D=Re, E=Mi, F=Fa, G=Sol, A=La, and B=Ti/Si. Therefore, 'Sol' corresponds to the letter G.",
+        explanationAm: "በ C ሜጀር ስኬል ውስጥ C=Do፣ D=Re፣ E=Mi፣ F=Fa፣ G=Sol፣ A=La፣ B=Ti ናቸው። ስለዚህ 'Sol' ከ 'G' የሙዚቃ ፊደል ጋር ይዛመዳል።"
+      },
+      {
+        id: 22,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.2 • Descending Syllables",
+        type: "mcq",
+        question: "12. Which sequence correctly lists the Latin syllabics in descending order?",
+        options: [
+          { key: "A", text: "A. Do - Si - La - Sol - Fa - Mi - Re - Do" },
+          { key: "B", text: "B. Do - Fa - Sol - La - Si - Mi - Re - Do" },
+          { key: "C", text: "C. La - Si - Do - Re - Mi - Fa - Sol - La" },
+          { key: "D", text: "D. Do - Re - Mi - Fa - Sol - La - Si - Do" }
+        ],
+        correct: "A",
+        explanationEn: "Descending order moves from the highest pitch down to the lowest pitch: Do - Si - La - Sol - Fa - Mi - Re - Do.",
+        explanationAm: "ድምፆችን ከከፍተኛ ወደ ዝቅተኛ (በቁልቁለት ቅደም ተከተል) ስንጠራ፡ Do - Si - La - Sol - Fa - Mi - Re - Do ይሆናል።"
+      },
+      {
+        id: 23,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.2 • Ascending Musical Letters",
+        type: "mcq",
+        question: "13. Which sequence correctly represents the musical letter names in ascending order of the C major scale?",
+        options: [
+          { key: "A", text: "A. C - B - A - G - F - E - D - C" },
+          { key: "B", text: "B. A - B - C - D - E - F - G - A" },
+          { key: "C", text: "C. C - D - E - F - G - A - B - C" },
+          { key: "D", text: "D. D - E - F - G - A - B - C - D" }
+        ],
+        correct: "C",
+        explanationEn: "The C major scale ascends alphabetically from C up to the octave C: C - D - E - F - G - A - B - C.",
+        explanationAm: "የ C ሜጀር ስኬል የሙዚቃ ፊደላት ከታች ወደ ላይ በቅደም ተከተል ሲጠሩ፡ C - D - E - F - G - A - B - C ናቸው።"
+      },
+      {
+        id: 24,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.2 • Song's Meter",
+        type: "mcq",
+        question: "14. What does a song's meter or time signature determine in musical notation?",
+        options: [
+          { key: "A", text: "A. The number of beats in a bar and the note value assigned to one beat" },
+          { key: "B", text: "B. The lens aperture used to create glowing light orbs in photography" },
+          { key: "C", text: "C. The emotional theme and literary plot of a theatrical script" },
+          { key: "D", text: "D. The type of pigment and binder mixed to produce oil paint" }
+        ],
+        correct: "A",
+        explanationEn: "A time signature establishes rhythmic consistency by specifying how many beats occur in each bar (top number) and which note value equals one beat (bottom number).",
+        explanationAm: "የጊዜ ምልክት (Time signature) በእያንዳንዱ የሙዚቃ ክፍል (bar) ውስጥ ያለውን የምት ብዛት እና አንድ ምት የሚወስደውን የኖታ ዓይነት ይወስናል።"
+      },
+      {
+        id: 25,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.2 • Beat Emphasis",
+        type: "mcq",
+        question: "15. Which beat in a bar receives the strongest natural stress in most simple time signatures?",
+        options: [
+          { key: "A", text: "A. Beat 2" },
+          { key: "B", text: "B. Beat 1" },
+          { key: "C", text: "C. Beat 4" },
+          { key: "D", text: "D. Beat 3" }
+        ],
+        correct: "B",
+        explanationEn: "In nearly all simple time signatures (such as 3/4 and 4/4), Beat 1 (the downbeat) receives the strongest accent so listeners can feel the start of each new bar.",
+        explanationAm: "በአብዛኞቹ ቀላል የጊዜ ምልክቶች ውስጥ በእያንዳንዱ ባር መጀመሪያ ላይ የሚገኘው የመጀመሪያው ምት (Beat 1) ከፍተኛውን አጽንዖት ያገኛል።"
+      },
+      {
+        id: 26,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.2 • 4/4 Time Signature",
+        type: "mcq",
+        question: "16. By what alternate name is the 4/4 time signature commonly known?",
+        options: [
+          { key: "A", text: "A. Compound time" },
+          { key: "B", text: "B. Common time" },
+          { key: "C", text: "C. Waltz time" },
+          { key: "D", text: "D. Cut time" }
+        ],
+        correct: "B",
+        explanationEn: "Because 4/4 time is used so widely across music genres, it is famously known as 'common time' and is often symbolized by a 'C' on the staff.",
+        explanationAm: "የ 4/4 የጊዜ ምልክት በሙዚቃ ውስጥ በብዛት ጥቅም ላይ ስለሚውል በተለምዶ 'ኮመን ታይም' (Common time) በመባል ይታወቃል።"
+      },
+      {
+        id: 27,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.2 • 4/4 Stress Pattern",
+        type: "mcq",
+        question: "17. What is the correct pattern of emphasized beats in a 4/4 time signature (where S = Strong, W = Weak, M = Medium)?",
+        options: [
+          { key: "A", text: "A. S - M - W - W" },
+          { key: "B", text: "B. W - S - W - M" },
+          { key: "C", text: "C. S - W - M - W" },
+          { key: "D", text: "D. S - W - W - S" }
+        ],
+        correct: "C",
+        explanationEn: "In 4/4 time, Beat 1 is Strong (S), Beat 2 is Weak (W), Beat 3 has Medium stress (M), and Beat 4 is Weak (W): S - W - M - W.",
+        explanationAm: "በ 4/4 የጊዜ ምልክት ውስጥ የምቶች አጽንዖት ቅደም ተከተል፡ 1ኛው ጠንካራ (S)፣ 2ኛው ደካማ (W)፣ 3ኛው መካከለኛ (M)፣ 4ኛው ደካማ (W) ወይም S - W - M - W ነው።"
+      },
+      {
+        id: 28,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.1.2 • 3/4 Stress Pattern",
+        type: "mcq",
+        question: "18. What is the pattern of stressed beats in a 3/4 time signature?",
+        options: [
+          { key: "A", text: "A. S - M - W" },
+          { key: "B", text: "B. S - W - M" },
+          { key: "C", text: "C. W - W - S" },
+          { key: "D", text: "D. S - W - W" }
+        ],
+        correct: "D",
+        explanationEn: "In 3/4 time, there are three quarter-note beats per bar with the first beat strongly accented followed by two weak beats: Strong - Weak - Weak (S - W - W).",
+        explanationAm: "በ 3/4 የጊዜ ምልክት ውስጥ በአንድ ባር ሦስት ምቶች ሲኖሩ የመጀመሪያው ጠንካራ ቀጣዮቹ ሁለቱ ደካማ ናቸው፡ S - W - W።"
+      },
+      {
+        id: 29,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.2.1 • Folk Dance Practice",
+        type: "mcq",
+        question: "19. Which two regional Ethiopian folk dances are specifically outlined in Section 2.2.1 for practical step-by-step performance?",
+        options: [
+          { key: "A", text: "A. Dance of Wolayita people and Dance of Afar people" },
+          { key: "B", text: "B. Dance of Tigray people and Dance of Amhara people" },
+          { key: "C", text: "C. Dance of Somali people and Dance of Gambella people" },
+          { key: "D", text: "D. Dance of Oromo people and Dance of Gurage people" }
+        ],
+        correct: "B",
+        explanationEn: "Section 2.2.1 ('Folk Dance style practice') provides step-by-step practical instructions specifically for the Dance of Tigray people and the Dance of Amhara people.",
+        explanationAm: "ክፍል 2.2.1 ('Folk Dance style practice') በተግባር የሚለማመዱ የትግራይ ሕዝብ ውዝዋዜን እና የአማራ ሕዝብ ውዝዋዜን ደረጃ በደረጃ ያቀርባል።"
+      },
+      {
+        id: 30,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.2.1 • Tigray Folk Dance",
+        type: "mcq",
+        question: "20. By what count is the folk dance style of the Tigray people performed in Section 2.2.1?",
+        options: [
+          { key: "A", text: "A. Counting one, two, and three" },
+          { key: "B", text: "B. Counting one, two, three, and four" },
+          { key: "C", text: "C. Counting one and two" },
+          { key: "D", text: "D. Counting one through six" }
+        ],
+        correct: "C",
+        explanationEn: "The textbook states that the dance style of Tigray is performed by counting 'one and two' with coordinated leg, shoulder, and neck movements.",
+        explanationAm: "በክፍል 2.2.1 መሠረት የትግራይ ባሕላዊ ውዝዋዜ 'አንድ እና ሁለት' (one and two) በመቁጠር ይከናወናል።"
+      },
+      {
+        id: 31,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.2.1 • Body Coordination in Dance",
+        type: "mcq",
+        question: "21. Which body parts coordinate rhythmically in the one-two count of the Tigray folk dance?",
+        options: [
+          { key: "A", text: "A. Leg, shoulder, and neck" },
+          { key: "B", text: "B. Head, abdomen, and toes" },
+          { key: "C", text: "C. Wrist, elbow, and fingers" },
+          { key: "D", text: "D. Waist, hip, and knee" }
+        ],
+        correct: "A",
+        explanationEn: "During the count of one-two, dancers synchronize movements of the leg, shoulder, and neck rhythmically.",
+        explanationAm: "በአንድ-ሁለት ቆጠራ ወቅት የእግር፣ የትከሻ እና የአንገት እንቅስቃሴዎች በምት ተቀናጅተው ይሠራሉ።"
+      },
+      {
+        id: 32,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.2.1 • Amhara Folk Dance",
+        type: "mcq",
+        question: "22. What is the specific traditional name given to the Amhara folk dance in Section 2.2.1?",
+        options: [
+          { key: "A", text: "A. Fukera" },
+          { key: "B", text: "B. Seleme Seleme" },
+          { key: "C", text: "C. Eskesta" },
+          { key: "D", text: "D. Manzuma" }
+        ],
+        correct: "C",
+        explanationEn: "Eskesta is the iconic traditional dance of the Amhara people highlighted in Section 2.2.1.",
+        explanationAm: "በክፍል 2.2.1 የተጠቀሰው የአማራ ሕዝብ ባሕላዊ ውዝዋዜ 'እስክስታ' (Eskesta) ይባላል።"
+      },
+      {
+        id: 33,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.2.1 • Dance Starting Stance",
+        type: "mcq",
+        question: "23. In the practical steps for both Tigray and Amhara dances, how should a dancer begin?",
+        options: [
+          { key: "A", text: "A. Slightly open the legs and stand relaxed" },
+          { key: "B", text: "B. Sit on the floor and rotate the upper torso" },
+          { key: "C", text: "C. Jump high in the air while clapping both hands" },
+          { key: "D", text: "D. Cross both legs tightly and bend the knees deeply" }
+        ],
+        correct: "A",
+        explanationEn: "Step 1 for both dances instructs the learner to slightly open the legs and stand in a relaxed posture before starting the count.",
+        explanationAm: "ለሁለቱም ውዝዋዜዎች የመጀመሪያው እርምጃ እግርን በመጠኑ ከፍቶ ሰውነትን ዘና በማድረግ መቆም ነው።"
+      },
+      {
+        id: 34,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.2.1 • Dance Count One",
+        type: "mcq",
+        question: "24. During the first count ('One') of the Tigray and Amhara folk dance practice, what movement is performed?",
+        options: [
+          { key: "A", text: "A. Stomp both feet simultaneously three times" },
+          { key: "B", text: "B. Place both hands behind the back and bow forward" },
+          { key: "C", text: "C. Spin 360 degrees to the left without moving the feet" },
+          { key: "D", text: "D. Move one leg outward at saying 'one' and fix it" }
+        ],
+        correct: "D",
+        explanationEn: "On the count of 'One', the dancer steps one leg outward (e.g., the right leg) and fixes it in position.",
+        explanationAm: "በመጀመሪያው ቆጠራ ('አንድ' ሲባል) አንዱን እግር ወደ ጎን በማንቀሳቀስ መሬት ላይ ማስቀመጥ (fix ማድረግ) ያስፈልጋል።"
+      },
+      {
+        id: 35,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.2.1 • Dance Count Two",
+        type: "mcq",
+        question: "25. During the second count ('Two') of the Tigray and Amhara folk dance practice, what action follows?",
+        options: [
+          { key: "A", text: "A. Leap backward two steps and freeze" },
+          { key: "B", text: "B. Move the other leg toward the fixed leg and fix it" },
+          { key: "C", text: "C. Kneel on the right knee and shake the chest" },
+          { key: "D", text: "D. Raise both arms overhead and wave a scarf" }
+        ],
+        correct: "B",
+        explanationEn: "On the count of 'Two', the dancer brings the opposite leg toward the first fixed leg and sets it in place.",
+        explanationAm: "በሁለተኛው ቆጠራ ('ሁለት' ሲባል) ሁለተኛውን እግር ወደ መጀመሪያው እግር አቅጣጫ በማምጣት መሬት ላይ ማስቀመጥ ነው።"
+      },
+      {
+        id: 36,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.2.1 • Dance Directions",
+        type: "mcq",
+        question: "26. In what directions are the rhythmic movements repeated in Tigray and Amhara folk dance practice?",
+        options: [
+          { key: "A", text: "A. To the right, to the left, scrolling, and moving forward and backward" },
+          { key: "B", text: "B. Strictly in a straight line from left to right" },
+          { key: "C", text: "C. Only diagonally toward the corners of the stage" },
+          { key: "D", text: "D. Only in a stationary position facing the audience" }
+        ],
+        correct: "A",
+        explanationEn: "The textbook specifies repeating the rhythmic movements to the right, to the left, turning/scrolling, and moving forward and backward.",
+        explanationAm: "መጽሐፉ እንቅስቃሴዎቹን ወደ ቀኝ፣ ወደ ግራ፣ በመዞር (scroll) እንዲሁም ወደ ፊትና ወደ ኋላ በምት መደጋገም እንደሚገባ ይገልጻል።"
+      },
+      {
+        id: 37,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3 • Expression of Ideas in Theatre",
+        type: "mcq",
+        question: "27. Which four elements does theatre combine as a collaborative art form to express a story?",
+        options: [
+          { key: "A", text: "A. Words, voice, movement, and visual elements" },
+          { key: "B", text: "B. Pigment, binder, canvas, and brushes" },
+          { key: "C", text: "C. Aperture, shutter speed, ISO, and macro lenses" },
+          { key: "D", text: "D. Woodblocks, gouges, brayers, and printing ink" }
+        ],
+        correct: "A",
+        explanationEn: "Theatre is a collaborative art form that unites words (dialogue), voice, physical movement, and visual elements to communicate a story.",
+        explanationAm: "ቲያትር ታሪክን ወይም መልዕክትን ለመግለጽ ቃላትን፣ ድምፅን፣ እንቅስቃሴን እና የዕይታ አካላትን (visual elements) አጣምሮ የሚይዝ የጋራ ጥበብ ነው።"
+      },
+      {
+        id: 38,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3 • Body-Mind Connection",
+        type: "mcq",
+        question: "28. How does creative expression in theatre engage the performer according to Section 2.3?",
+        options: [
+          { key: "A", text: "A. It isolates the mind from physical movement to focus solely on silent reading" },
+          { key: "B", text: "B. It replaces live human actors with automated mechanical projections" },
+          { key: "C", text: "C. It relies exclusively on written narration without vocal or physical action" },
+          { key: "D", text: "D. It engages the physical body to open a deeper body, mental, and spiritual connection" }
+        ],
+        correct: "D",
+        explanationEn: "Creative expression engages the performer's physical body to unlock a holistic connection across the physical, mental, and spiritual dimensions.",
+        explanationAm: "ፈጠራዊ አገላለጽ የተዋናዩን አካል በማሳተፍ በአካላዊ፣ በአእምሯዊ እና በመንፈሳዊ ሁኔታዎች መካከል ጥልቅ ትስስር እንዲፈጠር ያደርጋል።"
+      },
+      {
+        id: 39,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3 • Elements of Drama",
+        type: "mcq",
+        question: "29. Which element of drama refers to the identification and portrayal of a person's values, attitudes, intentions, and actions?",
+        options: [
+          { key: "A", text: "A. Time" },
+          { key: "B", text: "B. Symbol" },
+          { key: "C", text: "C. Role and character" },
+          { key: "D", text: "D. Space" }
+        ],
+        correct: "C",
+        explanationEn: "'Role and character' involves identifying with and portraying a person's values, attitudes, intentions, and actions within dramatic situations.",
+        explanationAm: "'ሚና እና ገጸ-ባሕርይ' (Role and character) የአንድን ሰው እሴቶች፣ አመለካከቶች፣ ዓላማዎች እና ድርጊቶች በድራማ ውስጥ ወክሎ የመጫወት ጥበብ ነው።"
+      },
+      {
+        id: 40,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3 • Elements of Drama",
+        type: "mcq",
+        question: "30. In drama, what does the element of 'Situation' describe?",
+        options: [
+          { key: "A", text: "A. The financial budget allocated for publicity and posters" },
+          { key: "B", text: "B. The setting and circumstances of the dramatic action (who, what, where, when, and what is at stake)" },
+          { key: "C", text: "C. The physical auditorium seating sold to paying spectators" },
+          { key: "D", text: "D. The rhythmic clapping pattern used in 3/4 musical meter" }
+        ],
+        correct: "B",
+        explanationEn: "'Situation' defines the setting and surrounding circumstances of the dramatic action—answering who is involved, what is happening, where, when, and what is at stake.",
+        explanationAm: "በድራማ ውስጥ 'ሁኔታ' (Situation) ማለት የድርጊቱን መቼትና ሁኔታ (ማን፣ ምን፣ የት፣ መቼ እና ምን አደጋ ወይም ጉዳይ እንዳለ) የሚገልጽ አካል ነው።"
+      },
+      {
+        id: 41,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3 • Elements of Drama",
+        type: "mcq",
+        question: "31. Which element of drama involves concentrating attention on a spatial direction or point to frame moments of dramatic action?",
+        options: [
+          { key: "A", text: "A. Tension" },
+          { key: "B", text: "B. Audience" },
+          { key: "C", text: "C. Focus" },
+          { key: "D", text: "D. Language" }
+        ],
+        correct: "C",
+        explanationEn: "'Focus' directs and intensifies the audience's attention onto a specific point in space or dramatic moment to highlight the main idea.",
+        explanationAm: "'ትኩረት' (Focus) የተመልካቹን ዕይታ ወደ አንድ የተወሰነ የመድረክ አቅጣጫ ወይም ዋና ሐሳብ በመሳብ የድራማውን ቅጽበት የማጉላት ዘዴ ነው።"
+      },
+      {
+        id: 42,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3 • Elements of Drama",
+        type: "mcq",
+        question: "32. What is 'Tension' in the context of dramatic elements?",
+        options: [
+          { key: "A", text: "A. The physical tightness of canvas stretched over a wooden frame" },
+          { key: "B", text: "B. A sense of anticipation, conflict, surprise, or mystery that propels dramatic action" },
+          { key: "C", text: "C. The distance between a macro camera lens and a small insect" },
+          { key: "D", text: "D. The time spent memorizing dialogue before opening night" }
+        ],
+        correct: "B",
+        explanationEn: "'Tension' is the emotional anticipation, conflict, surprise, or mystery between characters or situations that drives the drama forward and keeps the audience engaged.",
+        explanationAm: "'ውጥረት' (Tension) በገጸ-ባሕርያት መካከል በሚፈጠር ግጭት፣ ጉጉት፣ አስገራሚ ሁኔታ ወይም ምስጢር አማካኝነት ታሪኩን ወደፊት የሚገፋና ተመልካችን የሚስብ ስሜት ነው።"
+      },
+      {
+        id: 43,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3 • Elements of Drama",
+        type: "mcq",
+        question: "33. Which element of drama occurs when something is used to represent something else to reinforce or extend dramatic meaning?",
+        options: [
+          { key: "A", text: "A. Mood" },
+          { key: "B", text: "B. Symbol" },
+          { key: "C", text: "C. Casting" },
+          { key: "D", text: "D. Blocking" }
+        ],
+        correct: "B",
+        explanationEn: "A 'Symbol' is an object, gesture, or visual sign used to represent an abstract idea or deeper meaning beyond its literal appearance.",
+        explanationAm: "'ምልክት' (Symbol) አንድ ነገር ሌላ ጥልቅ ሐሳብን ወይም ትርጉምን እንዲወክል ተደርጎ ሲቀርብ የሚፈጠር የድራማ አካል ነው።"
+      },
+      {
+        id: 44,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3 • Dramatic Action",
+        type: "mcq",
+        question: "34. What is 'Dramatic Action' in theatre?",
+        options: [
+          { key: "A", text: "A. The painting of background scenery before auditions begin" },
+          { key: "B", text: "B. The tuning of musical instruments prior to a live concert" },
+          { key: "C", text: "C. The process of printing flyers and newspapers to advertise a show" },
+          { key: "D", text: "D. The driving force and forward motion of drama from exposition and conflict to resolution" }
+        ],
+        correct: "D",
+        explanationEn: "'Dramatic Action' is the central driving force and forward progression of a play, moving from introduction and exposition through conflict to resolution.",
+        explanationAm: "'ድራማዊ ድርጊት' (Dramatic Action) ድራማውን ከመግቢያና ከግጭት አንስቶ እስከ መፍትሔ ድረስ ወደፊት የሚያንቀሳቅስ ዋና ኃይል ነው።"
+      },
+      {
+        id: 45,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.1 • From Script to Stage",
+        type: "mcq",
+        question: "35. What is the very first step in taking a theatrical production from script to stage presentation?",
+        options: [
+          { key: "A", text: "A. Assign stage blocking for the final act" },
+          { key: "B", text: "B. Conduct a full dress rehearsal with costumes and props" },
+          { key: "C", text: "C. Advertise the opening night on radio and newspapers" },
+          { key: "D", text: "D. Find a script (idea or story of the play)" }
+        ],
+        correct: "D",
+        explanationEn: "Step A in taking a play from page to stage is finding/selecting a suitable script (the story or idea of the play) that fits artistic goals and available resources.",
+        explanationAm: "አንድን ቲያትር ከጽሑፍ ወደ መድረክ ለማሸጋገር የመጀመሪያው እርምጃ ተስማሚ የሆነ ተውኔት ወይም ጽሑፍ (Script) መምረጥ ነው።"
+      },
+      {
+        id: 46,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.1 • Production Budget",
+        type: "mcq",
+        question: "36. In theatre production, what does 'Forming a Rough Budget' primarily involve?",
+        options: [
+          { key: "A", text: "A. Accounting for available funds and allocating them to costumes, props, makeup, publicity, and venue" },
+          { key: "B", text: "B. Evaluating audience reactions after the final performance" },
+          { key: "C", text: "C. Auditioning singers and dancers for special musical numbers" },
+          { key: "D", text: "D. Writing the dialogue and dividing the script into three acts" }
+        ],
+        correct: "A",
+        explanationEn: "Forming a rough budget means accounting for all available funds and allocating them to essential needs like costumes, props, makeup, publicity, and securing a venue.",
+        explanationAm: "ረቂቅ በጀት ማዘጋጀት ማለት ያለውን ገንዘብ ለአልባሳት፣ ለመድረክ ቁሳቁሶች (props)፣ ለሜካፕ፣ ለማስታወቂያ እና ለመድረክ ኪራይ ማከፋፈል ማለት ነው።"
+      },
+      {
+        id: 47,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.1 • Casting",
+        type: "mcq",
+        question: "37. What happens during the 'Casting' stage of theatre production?",
+        options: [
+          { key: "A", text: "A. Public relations staff distribute posters across the city" },
+          { key: "B", text: "B. Auditions are held to select actors and actresses, and technical crews are assigned or hired" },
+          { key: "C", text: "C. Finalized costumes and sets are worn under live stage lights" },
+          { key: "D", text: "D. The producer and director write the initial story outline" }
+        ],
+        correct: "B",
+        explanationEn: "During Casting, auditions allow the director and producer to select actors for each character role while hiring or assigning technical lighting and stage crews.",
+        explanationAm: "በካስቲንግ (Casting) ወቅት ለገጸ-ባሕርያቱ የሚሆኑ ተዋናዮች በምልመላ (Audition) ይመረጣሉ እንዲሁም የመብራትና የመድረክ ባለሙያዎች ይመደባሉ።"
+      },
+      {
+        id: 48,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.1 • Rehearsal Process",
+        type: "mcq",
+        question: "38. What is the first step in the multi-step rehearsal process?",
+        options: [
+          { key: "A", text: "A. Dress rehearsal" },
+          { key: "B", text: "B. Special singing rehearsal" },
+          { key: "C", text: "C. Read through (table read of the script)" },
+          { key: "D", text: "D. Blocking" }
+        ],
+        correct: "C",
+        explanationEn: "The rehearsal process begins with a 'read through' (table read), where the cast sits together and reads their dialogue aloud so the director can refine lines.",
+        explanationAm: "የቲያትር ልምምድ የሚጀምረው ተዋናዮች ተቀምጠው ጽሑፉን ድምፃቸውን ከፍ አድርገው በሚያነቡበት 'Read through' (table read) ነው።"
+      },
+      {
+        id: 49,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.1 • Blocking",
+        type: "mcq",
+        question: "39. What does 'Blocking' mean in theatrical rehearsals?",
+        options: [
+          { key: "A", text: "A. Cutting out unwanted scenes after opening night" },
+          { key: "B", text: "B. Preventing unauthorized visitors from entering the theatre hall" },
+          { key: "C", text: "C. Determining how actors will move throughout a scene on stage" },
+          { key: "D", text: "D. Carving designs into a wooden block for printmaking" }
+        ],
+        correct: "C",
+        explanationEn: "Blocking is the choreography of actors' movements, entrances, exits, and spatial positions on stage during a scene.",
+        explanationAm: "ብሎኪንግ (Blocking) ተዋናዮች በእያንዳንዱ ትዕይንት ውስጥ በመድረክ ላይ እንዴት እንደሚንቀሳቀሱ የሚወሰንበት የልምምድ ደረጃ ነው።"
+      },
+      {
+        id: 50,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.1 • Dress Rehearsal",
+        type: "mcq",
+        question: "40. Which type of rehearsal imitates the exact conditions of the live production with finalized costumes, props, and sets?",
+        options: [
+          { key: "A", text: "A. Audition" },
+          { key: "B", text: "B. Table read" },
+          { key: "C", text: "C. Special rehearsal" },
+          { key: "D", text: "D. Dress rehearsal" }
+        ],
+        correct: "D",
+        explanationEn: "A dress rehearsal takes place in the final weeks with all finalized costumes, props, lighting, and scenery to simulate opening night.",
+        explanationAm: "'Dress rehearsal' በመጨረሻዎቹ ሳምንታት ሙሉ አልባሳትን፣ ቁሳቁሶችንና መድረክን በማሟላት ልክ እንደ ቀጥታ ትርኢት የሚደረግ የመጨረሻ ሙከራ ነው።"
+      },
+      {
+        id: 51,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.1 • Publicity & PR",
+        type: "mcq",
+        question: "41. What is the main purpose of 'Publicity' before opening night?",
+        options: [
+          { key: "A", text: "A. To advertise the play through flyers, announcements, and media so an audience attends" },
+          { key: "B", text: "B. To repair damaged stage lighting and sound equipment" },
+          { key: "C", text: "C. To select a playwright to rewrite the ending of the play" },
+          { key: "D", text: "D. To train actors in vocal projection and stage movement" }
+        ],
+        correct: "A",
+        explanationEn: "Publicity (Public Relations) promotes the play for several weeks using flyers, school announcements, newspapers, and ads to attract an audience for opening night.",
+        explanationAm: "የማስታወቂያ ሥራ (Publicity) ዋና ዓላማ በራሪ ወረቀቶችን፣ ማስታወቂያዎችንና ሚዲያዎችን በመጠቀም ተመልካቾች ወደ ቲያትር ቤት እንዲመጡ መጋበዝ ነው።"
+      },
+      {
+        id: 52,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.2 • Creative Photography",
+        type: "mcq",
+        question: "42. What is 'creative photography' primarily defined as in Section 2.3.2?",
+        options: [
+          { key: "A", text: "A. An unedited picture printed directly from a standard office copier" },
+          { key: "B", text: "B. A photograph intentionally treated with various techniques and effects to invoke deeper meaning or mood" },
+          { key: "C", text: "C. A strict scientific photograph used only for medical identification" },
+          { key: "D", text: "D. Any snapshot taken automatically without adjusting camera settings" }
+        ],
+        correct: "B",
+        explanationEn: "Creative photography involves intentionally using unique angles, camera settings, or post-processing techniques to give a photo a distinct mood, twist, or deeper meaning.",
+        explanationAm: "ፈጠራዊ ፎቶግራፍ (Creative photography) አንድ ፎቶ ጥልቅ ትርጉም ወይም ልዩ ስሜት እንዲኖረው ሆን ተብሎ በልዩ ልዩ ቴክኒኮችና ተጽዕኖዎች (effects) ተቀነባብሮ የሚነሳ ፎቶ ነው።"
+      },
+      {
+        id: 53,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.2.1 • Bokeh Technique",
+        type: "mcq",
+        question: "43. Which creative photography technique produces small glowing orbs from unfocused points of light in the background?",
+        options: [
+          { key: "A", text: "A. Get Macro" },
+          { key: "B", text: "B. Bokeh" },
+          { key: "C", text: "C. Motion Blur" },
+          { key: "D", text: "D. Double Exposure" }
+        ],
+        correct: "B",
+        explanationEn: "Bokeh is the visual quality of out-of-focus background light points rendered as soft, glowing circular orbs.",
+        explanationAm: "ቦኬህ (Bokeh) ከትኩረት ውጭ የሆኑ የጀርባ ብርሃናት እንደ ትናንሽ የሚያበሩ ክቦች ሆነው የሚታዩበት የፈጠራ ፎቶግራፍ ዘዴ ነው።"
+      },
+      {
+        id: 54,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.2.4 • Motion Blur",
+        type: "mcq",
+        question: "44. How is the 'Motion Blur' technique achieved in creative photography?",
+        options: [
+          { key: "A", text: "A. By keeping both the camera and subject completely motionless in bright light" },
+          { key: "B", text: "B. By using a specialized macro lens to magnify tiny water droplets" },
+          { key: "C", text: "C. By photographing moving objects with a longer exposure or moving the camera to follow a moving object" },
+          { key: "D", text: "D. By smearing acrylic paint onto a printed photograph during post-production" }
+        ],
+        correct: "C",
+        explanationEn: "Motion blur conveys speed and energy by using a slow shutter speed (longer exposure) on moving subjects or panning the camera along with a moving object.",
+        explanationAm: "'ሞሽን ብለር' (Motion Blur) የሚንቀሳቀሱ ነገሮችን በረዘመ የካሜራ ተጋላጭነት (longer exposure) በማንሳት ወይም ካሜራውን ከሚንቀሳቀሰው አካል ጋር አብሮ በማንቀሳቀስ የሚገኝ የእንቅስቃሴ ውጤት ነው።"
+      },
+      {
+        id: 55,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.2.5 • Macro Photography",
+        type: "mcq",
+        question: "45. Which creative photography technique opens up a close-up world by bringing very small objects to life?",
+        options: [
+          { key: "A", text: "A. Silhouette painting" },
+          { key: "B", text: "B. Bokeh photography" },
+          { key: "C", text: "C. Macro photography (Get Macro)" },
+          { key: "D", text: "D. Double exposure" }
+        ],
+        correct: "C",
+        explanationEn: "Macro photography ('Get Macro') magnifies tiny subjects at extremely close range, revealing intricate textures invisible to the naked eye.",
+        explanationAm: "ማክሮ ፎቶግራፊ (Get Macro) በጣም ትናንሽ ነገሮችን በቅርበት አጉልቶ በማንሳት አዲስና ዝርዝር ዓለምን የሚያሳይ ቴክኒክ ነው።"
+      },
+      {
+        id: 56,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.2.3 • Double Exposure",
+        type: "mcq",
+        question: "46. How is a 'Double Exposure' effect created according to Section 2.3.2.3?",
+        options: [
+          { key: "A", text: "A. By focusing sharply on a subject so background lights turn into circles" },
+          { key: "B", text: "B. By blurring fast-moving car lights at night with a slow shutter" },
+          { key: "C", text: "C. By cropping a single portrait into a square frame" },
+          { key: "D", text: "D. By superimposing two exposures or projecting images onto textured surfaces and re-photographing them" }
+        ],
+        correct: "D",
+        explanationEn: "Double exposure layers two separate exposures into one image—or projects a photograph onto textured surfaces (such as water ripples) and re-photographs it.",
+        explanationAm: "'ደብል ኤክስፖዠር' (Double Exposure) ሁለት የተለያዩ ምስሎችን አንድ ላይ በመደረብ ወይም ምስልን ሸካራ ነገሮች (ለምሳሌ የውሃ ሞገድ) ላይ በማሳረፍ እንደገና በማንሳት የሚፈጠር ጥበብ ነው።"
+      },
+      {
+        id: 57,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.3 • Theme in Film",
+        type: "mcq",
+        question: "47. What is the 'theme' of a movie (film) defined as in Section 2.3.3?",
+        options: [
+          { key: "A", text: "A. The total amount of money spent on cameras and lighting" },
+          { key: "B", text: "B. The central or unifying concept, idea, premise, or purpose of the film" },
+          { key: "C", text: "C. The list of actors' names shown during the closing credits" },
+          { key: "D", text: "D. The physical cinema building where the film is projected" }
+        ],
+        correct: "B",
+        explanationEn: "In filmmaking, the theme is the central, unifying concept, premise, or universal human idea (such as love, justice, or renaissance) that governs the entire movie.",
+        explanationAm: "በፊልም ጥበብ ውስጥ 'ጭብጥ' (Theme) ማለት የፊልሙ ዋና መልዕክት፣ ማዕከላዊ ሐሳብ ወይም ዓላማ ማለት ነው።"
+      },
+      {
+        id: 58,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.3.3 • Formula of Theme",
+        type: "mcq",
+        question: "48. According to the formula in Section 2.3.3, which elements combine to produce character development that yields the theme?",
+        options: [
+          { key: "A", text: "A. Story (Action) + Plot" },
+          { key: "B", text: "B. Budget + Publicity" },
+          { key: "C", text: "C. Lens + Exposure" },
+          { key: "D", text: "D. Costume + Makeup" }
+        ],
+        correct: "A",
+        explanationEn: "The textbook states the structural formula: 'Story (Action) + Plot = Character Development that yields the Theme.'",
+        explanationAm: "በክፍል 2.3.3 በተቀመጠው ቀመር መሠረት፡ ታሪክ (Story/Action) + ሴራ (Plot) = የገጸ-ባሕርይ ዕድገትን ይፈጥራሉ፤ ይህም የፊልሙን ጭብጥ (Theme) ያስገኛል።"
+      },
+      {
+        id: 59,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.4.1 • Purpose of Drawing",
+        type: "mcq",
+        question: "49. Why is drawing often used as a starting point in the creation of most visual artworks?",
+        options: [
+          { key: "A", text: "A. It eliminates the need for planning before sculpting or painting" },
+          { key: "B", text: "B. It allows artists to record and experiment with initial ideas and plan finished works" },
+          { key: "C", text: "C. It relies strictly on digital printers rather than hand tools" },
+          { key: "D", text: "D. It is the only visual art form that produces multiple identical copies" }
+        ],
+        correct: "B",
+        explanationEn: "Painters, sculptors, printmakers, and ceramicists use drawing first to record observations, experiment with initial ideas, and plan their finished artworks.",
+        explanationAm: "ንድፍ (Drawing) አርቲስቶች የመጀመሪያ ሐሳቦቻቸውን ለመመዝገብ፣ ለመሞከር እና የመጨረሻ የጥበብ ሥራዎቻቸውን ለማቀድ እንደ መነሻነት ያገለግላል።"
+      },
+      {
+        id: 60,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.4.1 • Drawing Balance",
+        type: "mcq",
+        question: "50. Which two main types of drawing balance are illustrated in Section 2.4.1?",
+        options: [
+          { key: "A", text: "A. Symmetrical drawing and asymmetrical drawing" },
+          { key: "B", text: "B. Geometric drawing and organic drawing" },
+          { key: "C", text: "C. Linear drawing and aerial drawing" },
+          { key: "D", text: "D. Gesture drawing and contour drawing" }
+        ],
+        correct: "A",
+        explanationEn: "Section 2.4.1 features two architectural illustrations contrasting Symmetrical drawing (Fig. 1) and Asymmetrical drawing (Fig. 2).",
+        explanationAm: "ክፍል 2.4.1 በምስል 1 እና በምስል 2 ተመጣጣኝ ንድፍ (Symmetrical drawing) እና ኢ-ተመጣጣኝ ንድፍ (Asymmetrical drawing) ያሳያል።"
+      },
+      {
+        id: 61,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.4.2 • Composition of Paint",
+        type: "mcq",
+        question: "51. What are the two separate ingredients that make up paint?",
+        options: [
+          { key: "A", text: "A. Clay (which forms shapes) and glaze (which seals pottery)" },
+          { key: "B", text: "B. Ink (which carves blocks) and paper (which absorbs moisture)" },
+          { key: "C", text: "C. Pigment (which creates color) and a medium/binder (which moistens and bonds color to a surface)" },
+          { key: "D", text: "D. Charcoal (which sketches lines) and eraser (which removes marks)" }
+        ],
+        correct: "C",
+        explanationEn: "Paint consists of two essential ingredients: pigment (fine powder that provides color) and a liquid medium/binder (which moistens and adheres the pigment to the surface).",
+        explanationAm: "ቀለም (Paint) ከሁለት ዋና ዋና ነገሮች ይሠራል፤ እነሱም ቀለሙን የሚፈጥር 'ፒግመንት' (Pigment) እና ቀለሙን አርጥቦ ከገጹ ጋር የሚያጣብቅ 'ሚዲየም' (Medium) ናቸው።"
+      },
+      {
+        id: 62,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.4.2 • Major Element of Painting",
+        type: "mcq",
+        question: "52. Which element is described as being at the heart of every painting because it sets the tone and mood?",
+        options: [
+          { key: "A", text: "A. Print" },
+          { key: "B", text: "B. Color (or hue)" },
+          { key: "C", text: "C. Rhythm" },
+          { key: "D", text: "D. Texture" }
+        ],
+        correct: "B",
+        explanationEn: "Color (or hue) is described as the heart of every painting because warm or cool hues immediately establish the emotional tone and mood for the viewer.",
+        explanationAm: "ቀለም (Color/Hue) የተመልካችን ስሜትና የሥዕሉን ድባብ ስለሚወስን የእያንዳንዱ የቅብ ሥዕል ልብ (ዋና አካል) ነው።"
+      },
+      {
+        id: 63,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.4.2 • Painting Techniques",
+        type: "mcq",
+        question: "53. What is a 'mother color' in painting?",
+        options: [
+          { key: "A", text: "A. A neutral gray wash applied to clean brushes between strokes" },
+          { key: "B", text: "B. Any primary color that cannot be mixed from other pigments" },
+          { key: "C", text: "C. A particular paint hue mixed into each color on the canvas to bring uniformity" },
+          { key: "D", text: "D. The brightest white paint used only for final highlights" }
+        ],
+        correct: "C",
+        explanationEn: "A 'mother color' is a single chosen paint hue mixed in small amounts into every color on the canvas to create visual harmony and uniformity across the painting.",
+        explanationAm: "'ማዘር ከለር' (Mother color) በሸራው ላይ በሚቀቡት ቀለሞች ሁሉ ውስጥ በመጠኑ በመቀላቀል በሥዕሉ ላይ ወጥነትና ውበት እንዲኖር የሚያደርግ አንድ የተመረጠ ቀለም ነው።"
+      },
+      {
+        id: 64,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.4.2 • Primary Colors",
+        type: "mcq",
+        question: "54. Which of the following is a primary color according to Section 2.4.2?",
+        options: [
+          { key: "A", text: "A. Red" },
+          { key: "B", text: "B. Green" },
+          { key: "C", text: "C. Violet" },
+          { key: "D", text: "D. Orange" }
+        ],
+        correct: "A",
+        explanationEn: "Red (along with Yellow and Blue) is one of the three primary colors; Orange, Green, and Violet are secondary colors.",
+        explanationAm: "ቀይ (Red) ከቢጫ እና ከሰማያዊ ጋር ከሦስቱ መሠረታዊ ቀለማት (Primary colors) አንዱ ነው።"
+      },
+      {
+        id: 65,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.4.2 • Properties of Color",
+        type: "mcq",
+        question: "55. Which three properties can color be broken down into?",
+        options: [
+          { key: "A", text: "A. Script, plot, and casting" },
+          { key: "B", text: "B. Hue, intensity, and value" },
+          { key: "C", text: "C. Line, shape, and form" },
+          { key: "D", text: "D. Rhythm, pitch, and tempo" }
+        ],
+        correct: "B",
+        explanationEn: "Every color has three fundamental properties: Hue (the color's name), Intensity (brightness/purity), and Value (lightness or darkness).",
+        explanationAm: "ማንኛውም ቀለም በሦስት ባሕርያት ይከፈላል፤ እነሱም የቀለሙ ስም (Hue)፣ ጥራቱ/ድምቀቱ (Intensity) እና ብርሃንነቱ/ጥቁረቱ (Value) ናቸው።"
+      },
+      {
+        id: 66,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.4.2 • Secondary Colors",
+        type: "mcq",
+        question: "56. Which of the following is classified as a secondary color in Section 2.4.2?",
+        options: [
+          { key: "A", text: "A. Orange" },
+          { key: "B", text: "B. Yellow" },
+          { key: "C", text: "C. Red" },
+          { key: "D", text: "D. Blue" }
+        ],
+        correct: "A",
+        explanationEn: "Orange is a secondary color formed by mixing equal parts of two primary colors (Red + Yellow), whereas Yellow, Red, and Blue are primary colors.",
+        explanationAm: "ብርቱካናማ (Orange) ሁለት መሠረታዊ ቀለማትን (ቀይ እና ቢጫ) በእኩል መጠን በመቀላቀል የሚገኝ ሁለተኛ ደረጃ ቀለም (Secondary color) ነው።"
+      },
+      {
+        id: 67,
+        section: "Part III: Multiple Choice",
+        tag: "Unit 2 Intro & Section 2.4.3 • Painting vs. Printmaking",
+        type: "mcq",
+        question: "57. How does printmaking fundamentally differ from painting according to the Unit Two introduction?",
+        options: [
+          { key: "A", text: "A. Painting is three-dimensional sculpture, whereas printmaking is live theatre" },
+          { key: "B", text: "B. Painting uses only black ink, whereas printmaking uses only oil colors" },
+          { key: "C", text: "C. Painting requires automated machines, whereas printmaking never uses tools" },
+          { key: "D", text: "D. Painting is a one-off created by hand, whereas printmaking produces multiples" }
+        ],
+        correct: "D",
+        explanationEn: "As stated in the Unit Two introduction, a painting is a unique one-off artwork created by hand, whereas printmaking produces multiple impressions of the same image.",
+        explanationAm: "በምዕራፍ ሁለት መግቢያ ላይ እንደተገለጸው የቅብ ሥዕል (Painting) በእጅ የሚሠራ አንድ ብቸኛ የጥበብ ሥራ ሲሆን፣ የህትመት ጥበብ (Printmaking) ግን ብዙ ተመሳሳይ ቅጂዎችን (multiples) ያስገኛል።"
+      },
+      {
+        id: 68,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.4.3 • Printmaking Terminology",
+        type: "mcq",
+        question: "58. In traditional printmaking, what is each individual 'original' print produced from a matrix correctly called?",
+        options: [
+          { key: "A", text: "A. An impression" },
+          { key: "B", text: "B. A rehearsal" },
+          { key: "C", text: "C. A sketch" },
+          { key: "D", text: "D. A photocopy" }
+        ],
+        correct: "A",
+        explanationEn: "Each original print created by hand from a printmaking matrix is termed an 'impression', distinguishing it from a reproductive copy.",
+        explanationAm: "በባሕላዊ የህትመት ጥበብ ውስጥ ከዋናው ቅርጽ ላይ የሚታተም እያንዳንዱ ኦሪጅናል ሥራ 'ኢምፕሬሽን' (Impression) ይባላል።"
+      },
+      {
+        id: 69,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.4.3 • Screen-Printing",
+        type: "mcq",
+        question: "59. Which printmaking method is a type of stenciling that involves applying ink or paint through a mesh screen?",
+        options: [
+          { key: "A", text: "A. Block printing" },
+          { key: "B", text: "B. Intaglio printing" },
+          { key: "C", text: "C. Lithography" },
+          { key: "D", text: "D. Screen-printing" }
+        ],
+        correct: "D",
+        explanationEn: "Screen-printing is a stenciling technique where paint or ink is pushed through a prepared mesh screen onto paper, fabric, or other surfaces.",
+        explanationAm: "ስክሪን-ፕሪንቲንግ (Screen-printing) ቀለምን በወንፊት (mesh screen) ውስጥ በማሳለፍ ንድፍን በወረቀት ወይም በጨርቅ ላይ የሚያትም የስቴንስል ዘዴ ነው።"
+      },
+      {
+        id: 70,
+        section: "Part III: Multiple Choice",
+        tag: "Section 2.4.3 • Block Printing",
+        type: "mcq",
+        question: "60. Which printmaking technique involves carving patterns, shapes, and designs into a solid block?",
+        options: [
+          { key: "A", text: "A. Screen-printing" },
+          { key: "B", text: "B. Digital risograph" },
+          { key: "C", text: "C. Mono-typing" },
+          { key: "D", text: "D. Block printing" }
+        ],
+        correct: "D",
+        explanationEn: "Block printing is the relief printmaking process of carving patterns, shapes, and designs into a block (such as wood or linoleum), inking the raised surface, and pressing it onto paper or fabric.",
+        explanationAm: "ብሎክ ፕሪንቲንግ (Block printing) በእንጨት ወይም በሌላ ጠንካራ ብሎክ ላይ ቅርጾችንና ንድፎችን በመቅረጽ፣ ቀለም በመቀባትና በመጫን የሚታተም የህትመት ጥበብ ነው።"
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = "yt_pva_grade7_unit2_results_v1";
+    let studentInfo = { name: "", id: "" };
+    let currentIndex = 0;
+    // userAnswers[index] = { selectedKey: string, isCorrect: boolean }
+    let userAnswers = new Array(QUIZ_DATA.length).fill(null);
+    let narratorMuted = false;
+    let selectedBritishFemaleVoice = null;
+
+    // =========================================================================
+    // 3. DEDICATED BRITISH FEMALE VOICE NARRATOR (WEB SPEECH API)
+    // =========================================================================
+    function loadBritishFemaleVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      // Priority order for British English Female voices across Chrome, Edge, Safari, Windows, macOS
+      const preferredNames = [
+        "Google UK English Female",
+        "Microsoft Libby Online (Natural) - English (United Kingdom)",
+        "Microsoft Sonia Online (Natural) - English (United Kingdom)",
+        "Microsoft Hazel",
+        "Serena",
+        "Kate",
+        "Daniel"
+      ];
+
+      for (const name of preferredNames) {
+        const match = voices.find(v => v.name.includes(name));
+        if (match && !match.name.includes("Male")) {
+          selectedBritishFemaleVoice = match;
+          return;
+        }
+      }
+
+      // Fallback 1: Any en-GB voice with Female/Woman indicator
+      const gbFemale = voices.find(v =>
+        (v.lang === "en-GB" || v.lang === "en_GB") &&
+        /female|woman|libby|sonia|hazel|serena|kate|fiona|martha/i.test(v.name)
+      );
+      if (gbFemale) {
+        selectedBritishFemaleVoice = gbFemale;
+        return;
+      }
+
+      // Fallback 2: Any en-GB voice
+      const anyGb = voices.find(v => v.lang === "en-GB" || v.lang === "en_GB");
+      if (anyGb) {
+        selectedBritishFemaleVoice = anyGb;
+        return;
+      }
+
+      // Fallback 3: Any English female voice
+      const anyEnFemale = voices.find(v =>
+        v.lang.startsWith("en") && /female|woman|zira|samantha|victoria|google us english/i.test(v.name)
+      );
+      if (anyEnFemale) {
+        selectedBritishFemaleVoice = anyEnFemale;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadBritishFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+    }
+
+    function speakText(text, triggerButtonId = null) {
+      if (narratorMuted || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        if (!selectedBritishFemaleVoice) loadBritishFemaleVoice();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-GB";
+        if (selectedBritishFemaleVoice) {
+          utterance.voice = selectedBritishFemaleVoice;
+        }
+        // Slightly elevated pitch and natural cadence for a clear British female instructor persona
+        utterance.pitch = 1.08;
+        utterance.rate = 0.98;
+
+        const btn = triggerButtonId ? document.getElementById(triggerButtonId) : null;
+        if (btn) btn.classList.add("speaking-pulse");
+
+        utterance.onend = () => {
+          if (btn) btn.classList.remove("speaking-pulse");
+        };
+        utterance.onerror = () => {
+          if (btn) btn.classList.remove("speaking-pulse");
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.warn("Speech synthesis unavailable:", err);
+      }
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.querySelectorAll(".speaking-pulse").forEach(el => el.classList.remove("speaking-pulse"));
+    }
+
+    function toggleNarratorMute() {
+      narratorMuted = !narratorMuted;
+      const icon = document.getElementById("narratorIcon");
+      const label = document.getElementById("narratorStatusText");
+      const btn = document.getElementById("narratorToggleBtn");
+
+      if (narratorMuted) {
+        stopSpeech();
+        icon.className = "fa-solid fa-volume-xmark text-rose-500";
+        label.textContent = "UK Narrator: OFF";
+        btn.classList.remove("text-indigo-700");
+        btn.classList.add("text-slate-500");
+      } else {
+        icon.className = "fa-solid fa-volume-high text-indigo-600";
+        label.textContent = "UK Narrator: ON";
+        btn.classList.remove("text-slate-500");
+        btn.classList.add("text-indigo-700");
+        speakText("British narrator activated.");
+      }
+    }
+
+    function narrateCurrentQuestion() {
+      const q = QUIZ_DATA[currentIndex];
+      const cleanQ = q.question.replace(/^\d+\.\s*/, "");
+      let spoken = `Question ${currentIndex + 1}. ${cleanQ}. `;
+      if (q.type === "mcq") {
+        spoken += q.options.map(o => o.text).join(". ");
+      } else if (q.type === "tf") {
+        spoken += "Select True or False.";
+      } else if (q.type === "matching") {
+        spoken += "Choose the matching term on the right: " + q.options.map(o => o.text).join(", ");
+      }
+      speakText(spoken, "readQuestionBtn");
+    }
+
+    function narrateExplanation() {
+      const q = QUIZ_DATA[currentIndex];
+      const ansObj = userAnswers[currentIndex];
+      const prefix = ansObj
+        ? (ansObj.isCorrect ? "Well done! That is correct. " : `Incorrect. The correct answer is ${q.correct}. `)
+        : "";
+      speakText(prefix + q.explanationEn);
+    }
+
+    // =========================================================================
+    // 4. START QUIZ & IDENTIFICATION VALIDATION
+    // =========================================================================
+    function startQuiz() {
+      const nameVal = document.getElementById("studentNameInput").value.trim();
+      const idVal = document.getElementById("studentIdInput").value.trim();
+      const errorBox = document.getElementById("idErrorAlert");
+
+      if (!nameVal || !idVal) {
+        errorBox.classList.remove("hidden");
+        document.getElementById("idErrorMsg").textContent =
+          "Please enter both your Full Name and Student ID Number before starting the assessment.";
+        return;
+      }
+
+      errorBox.classList.add("hidden");
+      studentInfo = { name: nameVal, id: idVal };
+      document.getElementById("displayStudentName").textContent = `${studentInfo.name} (${studentInfo.id})`;
+
+      document.getElementById("welcomeScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+
+      buildQuestionNavigator();
+      renderQuestion(0);
+
+      speakText(`Welcome ${studentInfo.name}. Let us begin the Grade 7 Performing and Visual Arts Unit Two assessment.`);
+    }
+
+    // =========================================================================
+    // 5. QUESTION RENDERING & IRREVERSIBLE INSTANT GRADING
+    // =========================================================================
+    function renderQuestion(index) {
+      stopSpeech();
+      currentIndex = index;
+      const q = QUIZ_DATA[index];
+      const existingAnswer = userAnswers[index];
+
+      // Update Header Metadata
+      document.getElementById("sectionBadge").textContent = q.section;
+      document.getElementById("questionCategoryTag").textContent = `Item ${index + 1} of ${QUIZ_DATA.length} • ${q.tag}`;
+      document.getElementById("currentQNum").textContent = index + 1;
+      document.getElementById("totalQNum").textContent = QUIZ_DATA.length;
+      document.getElementById("questionText").textContent = q.question;
+
+      // Update Progress Bar & Score
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const currentScore = userAnswers.filter(a => a && a.isCorrect).length;
+      document.getElementById("answeredCountDisplay").textContent = answeredCount;
+      document.getElementById("liveScoreDisplay").textContent = currentScore;
+      document.getElementById("progressBar").style.width = `${((index + 1) / QUIZ_DATA.length) * 100}%`;
+
+      // Render Options based on Question Type
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+
+      if (q.type === "matching") {
+        // Matching layout: Left Description Card + Right Clickable Term Buttons
+        const wrapper = document.createElement("div");
+        wrapper.className = "grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch";
+
+        const leftCard = document.createElement("div");
+        leftCard.className = "lg:col-span-5 p-5 rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 flex flex-col justify-center";
+        leftCard.innerHTML = `
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-align-left"></i> Column A — Description
+          </span>
+          <p class="text-base font-bold text-slate-900 leading-relaxed">
+            ${q.question.replace(/^Match the description with the correct term on the right:\s*/i, "")}
+          </p>
+          <p class="text-xs text-slate-500 mt-3">
+            <i class="fa-solid fa-hand-pointer text-indigo-500 mr-1"></i> Click the matching term on the right (Column B).
+          </p>
+        `;
+
+        const rightCol = document.createElement("div");
+        rightCol.className = "lg:col-span-7 space-y-2.5";
+        rightCol.innerHTML = `
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1 flex items-center gap-1.5">
+            <i class="fa-solid fa-list-check"></i> Column B — Select Correct Term
+          </div>
+        `;
+
+        q.options.forEach(opt => {
+          const btn = createOptionButton(opt, q, existingAnswer);
+          rightCol.appendChild(btn);
+        });
+
+        wrapper.appendChild(leftCard);
+        wrapper.appendChild(rightCol);
+        container.appendChild(wrapper);
+      } else if (q.type === "tf") {
+        // True / False layout: Two large side-by-side clickable cards
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-4";
+        q.options.forEach(opt => {
+          const btn = createOptionButton(opt, q, existingAnswer);
+          grid.appendChild(btn);
+        });
+        container.appendChild(grid);
+      } else {
+        // Multiple Choice layout
+        q.options.forEach(opt => {
+          const btn = createOptionButton(opt, q, existingAnswer);
+          container.appendChild(btn);
+        });
+      }
+
+      // Render Feedback Panel if already answered (irreversible)
+      const feedbackPanel = document.getElementById("feedbackPanel");
+      if (existingAnswer) {
+        showFeedbackPanel(q, existingAnswer);
+      } else {
+        feedbackPanel.classList.add("hidden");
+      }
+
+      // Update Navigation Buttons
+      document.getElementById("prevBtn").disabled = index === 0;
+      const skipNextBtn = document.getElementById("skipNextBtn");
+      const skipNextLabel = document.getElementById("skipNextLabel");
+
+      if (index === QUIZ_DATA.length - 1) {
+        skipNextBtn.classList.add("hidden");
+      } else {
+        skipNextBtn.classList.remove("hidden");
+        skipNextLabel.textContent = existingAnswer ? "Next Question" : "Skip / Jump Next";
+      }
+
+      updateNavigatorHighlight();
+    }
+
+    function createOptionButton(opt, q, existingAnswer) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className =
+        "option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 font-semibold text-slate-800 flex items-center justify-between gap-3 cursor-pointer";
+
+      let statusBadgeHtml = "";
+      if (existingAnswer) {
+        btn.disabled = true;
+        btn.classList.remove("cursor-pointer", "hover:border-indigo-400");
+        btn.classList.add("cursor-not-allowed");
+
+        if (opt.key === q.correct) {
+          btn.classList.add("locked-correct");
+          statusBadgeHtml = `<span class="flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold"><i class="fa-solid fa-check"></i> Correct</span>`;
+        } else if (opt.key === existingAnswer.selectedKey && !existingAnswer.isCorrect) {
+          btn.classList.add("locked-wrong");
+          statusBadgeHtml = `<span class="flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold"><i class="fa-solid fa-xmark"></i> Your Choice</span>`;
+        } else {
+          btn.classList.add("locked-dim");
+        }
+      }
+
+      const iconHtml =
+        q.type === "tf"
+          ? opt.key === "True"
+            ? `<span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold mr-2"><i class="fa-solid fa-check"></i></span>`
+            : `<span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold mr-2"><i class="fa-solid fa-xmark"></i></span>`
+          : "";
+
+      btn.innerHTML = `
+        <div class="flex items-center">
+          ${iconHtml}
+          <span class="text-sm sm:text-base">${opt.text}</span>
+        </div>
+        ${statusBadgeHtml}
+      `;
+
+      if (!existingAnswer) {
+        btn.onclick = () => selectAnswer(opt.key);
+      }
+
+      return btn;
+    }
+
+    // Irreversible Answer Handler
+    function selectAnswer(selectedKey) {
+      // Prevent re-answering if already locked
+      if (userAnswers[currentIndex] !== null) return;
+
+      const q = QUIZ_DATA[currentIndex];
+      const isCorrect = selectedKey === q.correct;
+
+      // Permanently lock answer in state
+      userAnswers[currentIndex] = {
+        selectedKey,
+        isCorrect
+      };
+
+      // Re-render current question to lock buttons & show visual highlight + bilingual explanation
+      renderQuestion(currentIndex);
+
+      // Trigger British Female Narrator instant voice feedback + English explanation
+      const correctOptionObj = q.options.find(o => o.key === q.correct);
+      const correctText = correctOptionObj ? correctOptionObj.text : q.correct;
+      const voiceMsg = isCorrect
+        ? `Correct! ${q.explanationEn}`
+        : `Incorrect. The correct answer is ${correctText}. ${q.explanationEn}`;
+      speakText(voiceMsg);
+    }
+
+    function showFeedbackPanel(q, answerObj) {
+      const panel = document.getElementById("feedbackPanel");
+      const header = document.getElementById("feedbackHeader");
+      const icon = document.getElementById("feedbackStatusIcon");
+      const title = document.getElementById("feedbackStatusTitle");
+
+      const correctOpt = q.options.find(o => o.key === q.correct);
+      const correctLabel = correctOpt ? correctOpt.text : q.correct;
+
+      panel.classList.remove("hidden", "border-emerald-400", "border-rose-400");
+      header.classList.remove("bg-emerald-100", "text-emerald-900", "bg-rose-100", "text-rose-900");
+
+      if (answerObj.isCorrect) {
+        panel.classList.add("border-emerald-400");
+        header.classList.add("bg-emerald-100", "text-emerald-900");
+        icon.className = "fa-solid fa-circle-check text-emerald-600 text-xl";
+        title.textContent = `Correct! (${correctLabel})`;
+      } else {
+        panel.classList.add("border-rose-400");
+        header.classList.add("bg-rose-100", "text-rose-900");
+        icon.className = "fa-solid fa-circle-xmark text-rose-600 text-xl";
+        title.textContent = `Incorrect — Correct Answer: ${correctLabel}`;
+      }
+
+      document.getElementById("explanationEn").textContent = q.explanationEn;
+      document.getElementById("explanationAm").textContent = q.explanationAm;
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION & 70-ITEM JUMP PALETTE
+    // =========================================================================
+    function nextOrSkipQuestion() {
+      if (currentIndex < QUIZ_DATA.length - 1) {
+        renderQuestion(currentIndex + 1);
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        renderQuestion(currentIndex - 1);
+      }
+    }
+
+    function buildQuestionNavigator() {
+      const nav = document.getElementById("questionNavigator");
+      nav.innerHTML = "";
+      QUIZ_DATA.forEach((q, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.id = `navDot_${idx}`;
+        dot.textContent = idx + 1;
+        dot.className =
+          "h-8 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-100 transition";
+        dot.onclick = () => renderQuestion(idx);
+        nav.appendChild(dot);
+      });
+    }
+
+    function updateNavigatorHighlight() {
+      QUIZ_DATA.forEach((q, idx) => {
+        const dot = document.getElementById(`navDot_${idx}`);
+        if (!dot) return;
+        const ans = userAnswers[idx];
+
+        dot.className = "h-8 rounded-lg text-xs font-bold border transition ";
+        if (idx === currentIndex) {
+          dot.className += "ring-2 ring-indigo-600 ring-offset-1 ";
+        }
+
+        if (ans === null) {
+          dot.className += "border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50";
+        } else if (ans.isCorrect) {
+          dot.className += "border-emerald-500 bg-emerald-500 text-white";
+        } else {
+          dot.className += "border-rose-500 bg-rose-500 text-white";
+        }
+      });
+    }
+
+    function toggleNavigator() {
+      const nav = document.getElementById("questionNavigator");
+      const label = document.getElementById("navToggleLabel");
+      const isHidden = nav.classList.contains("hidden");
+      if (isHidden) {
+        nav.classList.remove("hidden");
+        label.textContent = "Hide Question Navigator";
+      } else {
+        nav.classList.add("hidden");
+        label.textContent = "Show All 70 Questions Navigator";
+      }
+    }
+
+    // =========================================================================
+    // 7. AUTO-GRADING, SUBMISSION & TEACHER RESULTS DASHBOARD
+    // =========================================================================
+    function attemptSubmitQuiz() {
+      const unansweredCount = userAnswers.filter(a => a === null).length;
+      if (unansweredCount > 0) {
+        document.getElementById("submitConfirmText").textContent =
+          `You have ${unansweredCount} unanswered question(s) out of 70. Any skipped questions will receive 0 points. Would you like to submit and auto-grade your assessment now?`;
+        document.getElementById("submitConfirmModal").classList.remove("hidden");
+      } else {
+        finalizeQuizSubmission();
+      }
+    }
+
+    function closeSubmitModal() {
+      document.getElementById("submitConfirmModal").classList.add("hidden");
+    }
+
+    function finalizeQuizSubmission() {
+      closeSubmitModal();
+      stopSpeech();
+
+      // Calculate section and total scores
+      let tfScore = 0;
+      let matchScore = 0;
+      let mcqScore = 0;
+
+      QUIZ_DATA.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans && ans.isCorrect) {
+          if (q.type === "tf") tfScore++;
+          else if (q.type === "matching") matchScore++;
+          else if (q.type === "mcq") mcqScore++;
+        }
+      });
+
+      const totalScore = tfScore + matchScore + mcqScore;
+      const percentage = Math.round((totalScore / QUIZ_DATA.length) * 100);
+
+      let letterGrade = "F";
+      let remark = "Needs Review";
+      if (percentage >= 90) { letterGrade = "A+ (Excellent)"; remark = "Outstanding Mastery"; }
+      else if (percentage >= 80) { letterGrade = "A (Very Good)"; remark = "Strong Understanding"; }
+      else if (percentage >= 70) { letterGrade = "B (Good)"; remark = "Solid Performance"; }
+      else if (percentage >= 60) { letterGrade = "C (Satisfactory)"; remark = "Fair Effort"; }
+      else if (percentage >= 50) { letterGrade = "D (Pass)"; remark = "Minimum Pass Achieved"; }
+
+      // Save result to Teacher Dashboard storage
+      const record = {
+        name: studentInfo.name,
+        id: studentInfo.id,
+        tfScore,
+        matchScore,
+        mcqScore,
+        totalScore,
+        percentage,
+        letterGrade,
+        timestamp: new Date().toLocaleString()
+      };
+      saveStudentRecord(record);
+
+      // Populate Results Screen
+      document.getElementById("resStudentName").textContent = studentInfo.name;
+      document.getElementById("resStudentId").textContent = `ID: ${studentInfo.id}`;
+      document.getElementById("resTotalScore").textContent = totalScore;
+      document.getElementById("resPercentage").textContent = `${percentage}%`;
+      document.getElementById("resLetterGrade").textContent = letterGrade;
+      document.getElementById("resRemark").textContent = remark;
+      document.getElementById("resTFScore").textContent = tfScore;
+      document.getElementById("resMatchScore").textContent = matchScore;
+      document.getElementById("resMCQScore").textContent = mcqScore;
+
+      buildFullReviewList();
+
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultsScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      speakText(
+        `Assessment submitted. ${studentInfo.name}, you scored ${totalScore} out of 70, which is ${percentage} percent. You may now send your official score report to your teacher.`
+      );
+    }
+
+    function buildFullReviewList() {
+      const list = document.getElementById("reviewListContainer");
+      list.innerHTML = "";
+
+      QUIZ_DATA.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        const isCorrect = ans ? ans.isCorrect : false;
+        const userChoiceText = ans
+          ? (q.options.find(o => o.key === ans.selectedKey)?.text || ans.selectedKey)
+          : "Not Answered (Skipped)";
+        const correctText = q.options.find(o => o.key === q.correct)?.text || q.correct;
+
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-2xl border ${
+          isCorrect ? "bg-emerald-50/40 border-emerald-200" : "bg-rose-50/40 border-rose-200"
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${q.section} • Item ${idx + 1}</span>
+              <h4 class="text-sm font-bold text-slate-900 mt-0.5">${q.question}</h4>
+            </div>
+            <span class="flex-shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold ${
+              isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+            }">
+              ${isCorrect ? "+1 Pt" : "0 Pt"}
+            </span>
+          </div>
+          <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2 rounded-lg bg-white border border-slate-200">
+              <span class="text-slate-500">Your Answer:</span>
+              <strong class="${isCorrect ? "text-emerald-700" : "text-rose-700"} ml-1">${userChoiceText}</strong>
+            </div>
+            <div class="p-2 rounded-lg bg-white border border-slate-200">
+              <span class="text-slate-500">Correct Answer:</span>
+              <strong class="text-emerald-700 ml-1">${correctText}</strong>
+            </div>
+          </div>
+          <div class="mt-2.5 text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200/80 space-y-1.5">
+            <p><strong class="text-indigo-700">EN:</strong> ${q.explanationEn}</p>
+            <p class="amharic-text"><strong class="text-amber-800">አማርኛ:</strong> ${q.explanationAm}</p>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 8. EMAIL SUBMISSION TO mesayferedegn2@gmail.com & CLIPBOARD FALLBACK
+    // =========================================================================
+    function generateEmailReportBody() {
+      let tfScore = 0, matchScore = 0, mcqScore = 0;
+      QUIZ_DATA.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans && ans.isCorrect) {
+          if (q.type === "tf") tfScore++;
+          else if (q.type === "matching") matchScore++;
+          else if (q.type === "mcq") mcqScore++;
+        }
+      });
+      const totalScore = tfScore + matchScore + mcqScore;
+      const percentage = Math.round((totalScore / QUIZ_DATA.length) * 100);
+
+      const missedItems = [];
+      QUIZ_DATA.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (!ans || !ans.isCorrect) {
+          missedItems.push(`Q${idx + 1} (Picked: ${ans ? ans.selectedKey : "Skipped"}, Correct: ${q.correct})`);
+        }
+      });
+
+      return [
+        "YT TUTORIAL CENTER FOR KIDS — OFFICIAL EXAM SCORE REPORT",
+        "Subject: Grade 7 Performing and Visual Arts (PVA) — Unit Two: Creative Expressions",
+        "--------------------------------------------------------------------",
+        `Student Full Name : ${studentInfo.name}`,
+        `Student ID Number : ${studentInfo.id}`,
+        `Submission Date   : ${new Date().toLocaleString()}`,
+        "--------------------------------------------------------------------",
+        `Part I (True/False)      : ${tfScore} / 5`,
+        `Part II (Matching)       : ${matchScore} / 5`,
+        `Part III (Multiple Choice): ${mcqScore} / 60`,
+        `TOTAL SCORE              : ${totalScore} / 70 (${percentage}%)`,
+        "--------------------------------------------------------------------",
+        `Missed / Skipped Items (${missedItems.length}):`,
+        missedItems.length ? missedItems.join(", ") : "None — Perfect Score!",
+        "--------------------------------------------------------------------",
+        "Sent from Grade 7 PVA Interactive Assessment Portal | Contact: 0938017837"
+      ].join("\n");
+    }
+
+    function sendScoreViaEmail() {
+      const recipient = "mesayferedegn2@gmail.com";
+      const totalScore = userAnswers.filter(a => a && a.isCorrect).length;
+      const percentage = Math.round((totalScore / QUIZ_DATA.length) * 100);
+
+      const subject = encodeURIComponent(
+        `Grade 7 PVA Unit 2 Score: ${studentInfo.name} (ID: ${studentInfo.id}) — ${totalScore}/70 (${percentage}%)`
+      );
+      const body = encodeURIComponent(generateEmailReportBody());
+
+      // Copy report automatically as backup before opening mailto client
+      copyReportToClipboard(true);
+
+      const mailtoLink = `mailto:${recipient}?subject=${subject}&body=${body}`;
+      window.location.href = mailtoLink;
+
+      showToast(
+        `Opening email client addressed to ${recipient}. Your score report has also been copied to the clipboard!`
+      );
+    }
+
+    function copyReportToClipboard(silent = false) {
+      const text = generateEmailReportBody();
+      const tempTextArea = document.createElement("textarea");
+      tempTextArea.value = text;
+      tempTextArea.style.position = "fixed";
+      tempTextArea.style.left = "-9999px";
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand("copy");
+        if (!silent) {
+          showToast("Score report copied to clipboard! You can paste it directly into Gmail.");
+        }
+      } catch (e) {
+        console.warn("Clipboard copy failed:", e);
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("actionToast");
+      document.getElementById("actionToastMsg").textContent = msg;
+      toast.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 9. TEACHER DASHBOARD PERSISTENCE & RENDERING
+    // =========================================================================
+    function getStoredRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveStudentRecord(record) {
+      const records = getStoredRecords();
+      records.unshift(record);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        console.warn("Local storage save failed:", e);
+      }
+      updateDashboardBadge();
+    }
+
+    function updateDashboardBadge() {
+      const records = getStoredRecords();
+      document.getElementById("dashboardBadge").textContent = records.length;
+    }
+
+    function openTeacherDashboard() {
+      const records = getStoredRecords();
+      const tbody = document.getElementById("dashboardTableBody");
+      tbody.innerHTML = "";
+
+      document.getElementById("dashTotalStudents").textContent = records.length;
+
+      if (records.length === 0) {
+        document.getElementById("dashAvgScore").textContent = "0%";
+        document.getElementById("dashHighScore").textContent = "0 / 70";
+        document.getElementById("dashLowScore").textContent = "0 / 70";
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-8 text-center text-slate-400 font-medium">
+              No examinee records submitted yet. Complete an assessment to view student analytics here.
+            </td>
+          </tr>
+        `;
+      } else {
+        const scores = records.map(r => r.totalScore);
+        const avgPct = Math.round(records.reduce((acc, r) => acc + r.percentage, 0) / records.length);
+        const high = Math.max(...scores);
+        const low = Math.min(...scores);
+
+        document.getElementById("dashAvgScore").textContent = `${avgPct}%`;
+        document.getElementById("dashHighScore").textContent = `${high} / 70`;
+        document.getElementById("dashLowScore").textContent = `${low} / 70`;
+
+        records.forEach((rec, i) => {
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-slate-50";
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-bold text-slate-500">${i + 1}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${rec.name}</td>
+            <td class="py-3 px-4 font-mono text-xs text-indigo-700 font-semibold">${rec.id}</td>
+            <td class="py-3 px-4">${rec.tfScore}/5</td>
+            <td class="py-3 px-4">${rec.matchScore}/5</td>
+            <td class="py-3 px-4">${rec.mcqScore}/60</td>
+            <td class="py-3 px-4 font-extrabold text-slate-900">${rec.totalScore}/70</td>
+            <td class="py-3 px-4">
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${
+                rec.percentage >= 50 ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+              }">${rec.percentage}%</span>
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-500">${rec.timestamp}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("teacherDashboardModal").classList.remove("hidden");
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById("teacherDashboardModal").classList.add("hidden");
+    }
+
+    function clearDashboardRecords() {
+      localStorage.removeItem(STORAGE_KEY);
+      updateDashboardBadge();
+      openTeacherDashboard();
+    }
+
+    function emailAllDashboardResults() {
+      const records = getStoredRecords();
+      if (!records.length) return;
+      const lines = records.map(
+        (r, i) =>
+          `${i + 1}. ${r.name} (ID: ${r.id}) — T/F: ${r.tfScore}/5, Match: ${r.matchScore}/5, MCQ: ${r.mcqScore}/60 | Total: ${r.totalScore}/70 (${r.percentage}%) [${r.timestamp}]`
+      );
+      const subject = encodeURIComponent("Grade 7 PVA Unit 2 — Teacher Summary Dashboard Report");
+      const body = encodeURIComponent(
+        "YT TUTORIAL CENTER FOR KIDS — CLASS SUMMARY REPORT\n\n" + lines.join("\n")
+      );
+      window.location.href = `mailto:mesayferedegn2@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function retakeNewStudent() {
+      stopSpeech();
+      userAnswers = new Array(QUIZ_DATA.length).fill(null);
+      currentIndex = 0;
+      document.getElementById("studentNameInput").value = "";
+      document.getElementById("studentIdInput").value = "";
+      document.getElementById("resultsScreen").classList.add("hidden");
+      document.getElementById("welcomeScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Initialize dashboard counter on load
+    window.addEventListener("DOMContentLoaded", () => {
+      updateDashboardBadge();
+      loadBritishFemaleVoice();
+    });
+  </script>
+</body>
+</html>
